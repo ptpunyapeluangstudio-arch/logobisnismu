@@ -1,10 +1,10 @@
 # =========================================================
 #  Konfigurasi Dashboard Admin (Decap CMS) – LogoBisnismu
-#  Ganti "NAMA-AKUN-GITHUB/logobisnismu" dengan repository Anda.
+#  Repository: github.com/ptpunyapeluangstudio-arch/logobisnismu
 # =========================================================
 backend:
   name: github
-  repo: NAMA-AKUN-GITHUB/logobisnismu
+  repo: ptpunyapeluangstudio-arch/logobisnismu
   branch: main
   # Login GitHub diproses oleh Netlify (OAuth). Lihat PANDUAN.md.
   base_url: https://api.netlify.com

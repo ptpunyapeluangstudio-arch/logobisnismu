@@ -7,10 +7,8 @@ Panduan ini untuk mengelola isi website **tanpa coding**.
 ## Bagian A — Pemasangan Awal (dilakukan sekali oleh developer)
 
 ### 1. Upload ke GitHub
-1. Buat repository baru di GitHub, misalnya `logobisnismu` (boleh *private*).
-2. Upload seluruh isi folder proyek ini ke repository tersebut (branch `main`).
-3. Buka file `src/admin/config.yml`, ganti baris
-   `repo: NAMA-AKUN-GITHUB/logobisnismu` dengan nama akun/organisasi GitHub Anda.
+✅ Sudah dilakukan: kode ada di **github.com/ptpunyapeluangstudio-arch/logobisnismu** (branch `main`),
+dan `src/admin/config.yml` sudah diarahkan ke repository tersebut.
 
 ### 2. Hubungkan ke Netlify
 1. Masuk ke [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project → GitHub**.
