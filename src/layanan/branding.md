@@ -1,5 +1,6 @@
 ---
 judul: Branding
+unggulan: false
 urutan: 2
 ikon: lapisan
 ringkasan: Paket Branding Bisnis, brand identity, brand guidelines, dan branding kit.

@@ -5,10 +5,11 @@ permalink: /
 {%- from "partials/ikon.njk" import ikon -%}
 {%- from "partials/seksi.njk" import judulSeksi, kartuHarga, daftarFaq, kartuTestimoni -%}
 {%- set b = beranda -%}
+{%- set paketUtama = (harga.paket | where("unggulan", true) | first) or (harga.paket | first) -%}
 
 <section class="hero">
   <div class="hero__deco" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="wrap hero__in{% if not b.hero.gambar %} hero__in--solo{% endif %}">
+  <div class="wrap hero__in{% if not b.hero.gambar and not b.hero.tampilkan_kartu_harga %} hero__in--solo{% endif %}">
     <div class="hero__teks">
       <p class="pill">{{ b.hero.label }}</p>
       <h1 class="hero__judul">{{ b.hero.judul | mdInline | safe }}</h1>
@@ -18,7 +19,9 @@ permalink: /
         <a class="btn btn--outline btn--lg" href="/portofolio/">{{ b.hero.tombol_kedua }}</a>
       </div>
     </div>
-    {%- if b.hero.gambar %}
+    {%- if b.hero.tampilkan_kartu_harga and paketUtama and not b.hero.gambar %}
+    <div class="hero__harga">{{ kartuHarga(paketUtama, site, "harga-kartu--hero") }}</div>
+    {%- elif b.hero.gambar %}
     <div class="hero__media">{% image b.hero.gambar, site.nama, "(min-width: 960px) 45vw, 100vw", "", false %}</div>
     {%- endif %}
   </div>
@@ -45,13 +48,17 @@ permalink: /
 <section class="seksi seksi--flush-top">
   <div class="wrap">
     {{ judulSeksi(b.layanan.label, b.layanan.judul, "/layanan/", "Lihat Semua Layanan") }}
-    <div class="grid grid--3">
+    <div class="layanan-fokus">
       {%- for l in collections.layanan %}
-      <a class="layanan-kartu" href="{{ l.url }}">
+      <a class="layanan-kartu{% if l.data.unggulan %} layanan-kartu--utama{% endif %}" href="{{ l.url }}">
         <span class="layanan-kartu__ikon">{{ ikon(l.data.ikon, "ikon ikon--lg") }}</span>
+        {%- if l.data.unggulan %}<span class="layanan-kartu__tag">Layanan Utama</span>{% endif %}
         <h3>{{ l.data.judul }}</h3>
         <p>{{ l.data.ringkasan }}</p>
-        <span class="layanan-kartu__harga">Mulai {{ l.data.harga_mulai | rupiah }}</span>
+        {%- if l.data.unggulan %}
+        <ul class="cek">{% for c in l.data.cakupan | limit(4) %}<li>{{ ikon("check", "ikon ikon--sm") }} {{ c }}</li>{% endfor %}</ul>
+        <span class="layanan-kartu__harga">{{ l.data.harga_mulai | rupiah }} <small>· selesai 1–2 hari</small></span>
+        {%- endif %}
         <span class="link-arrow">Selengkapnya {{ ikon("arrow", "ikon ikon--sm") }}</span>
       </a>
       {%- endfor %}
@@ -102,10 +109,15 @@ permalink: /
       <p class="eyebrow">{{ b.harga.label }}</p>
       <h2 class="h2">{{ b.harga.judul }}</h2>
       <p>{{ b.harga.teks }}</p>
-      <a class="btn btn--primary" href="/pricelist/">Lihat Detail Harga {{ ikon("arrow", "ikon ikon--sm") }}</a>
+      <ul class="cek harga-preview__poin">
+        <li>{{ ikon("check", "ikon ikon--sm") }} Konsultasi & briefing gratis</li>
+        <li>{{ ikon("check", "ikon ikon--sm") }} Dikerjakan dari nol, bukan template</li>
+        <li>{{ ikon("check", "ikon ikon--sm") }} Harga jelas sejak awal</li>
+      </ul>
+      {%- if b.harga.catatan %}<p class="muted small">{{ b.harga.catatan }} <a class="link-arrow" href="/pricelist/">Lihat Pricelist {{ ikon("arrow", "ikon ikon--xs") }}</a></p>{% endif %}
     </div>
-    <div class="grid grid--3 harga-grid">
-      {%- for p in harga.paket %}{{ kartuHarga(p, site) }}{% endfor %}
+    <div class="harga-preview__kartu">
+      {%- for p in harga.paket | where("tampil_di_beranda", true) %}{{ kartuHarga(p, site) }}{% endfor %}
     </div>
   </div>
 </section>

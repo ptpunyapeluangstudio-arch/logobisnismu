@@ -20,8 +20,8 @@
 </section>
 {%- endmacro -%}
 
-{%- macro kartuHarga(p, site) -%}
-<article class="harga-kartu{% if p.unggulan %} harga-kartu--unggulan{% endif %}">
+{%- macro kartuHarga(p, site, cls="") -%}
+<article class="harga-kartu{% if p.unggulan %} harga-kartu--unggulan{% endif %} {{ cls }}">
   {%- if p.label %}<span class="harga-kartu__badge">{{ p.label }}</span>{% endif %}
   <h3 class="harga-kartu__nama">{{ p.nama }}</h3>
   <p class="harga-kartu__harga">{% if p.awalan %}<span>{{ p.awalan }}</span> {% endif %}{{ p.harga | rupiah }}</p>

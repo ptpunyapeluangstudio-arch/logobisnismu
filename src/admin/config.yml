@@ -65,7 +65,8 @@ collections:
               - { name: deskripsi, label: "Deskripsi", widget: text }
               - { name: tombol_utama, label: "Teks Tombol WhatsApp", widget: string }
               - { name: tombol_kedua, label: "Teks Tombol Portofolio", widget: string }
-              - { name: gambar, label: "Gambar Hero (opsional)", widget: image, required: false }
+              - { name: tampilkan_kartu_harga, label: "Tampilkan kartu harga paket unggulan di samping judul", widget: boolean, default: true }
+              - { name: gambar, label: "Gambar Hero (opsional, menggantikan kartu harga)", widget: image, required: false }
           - name: keunggulan_singkat
             label: "Baris Keunggulan (di bawah hero)"
             widget: list
@@ -122,6 +123,7 @@ collections:
               - { name: label, label: "Label", widget: string }
               - { name: judul, label: "Judul", widget: string }
               - { name: teks, label: "Teks", widget: text }
+              - { name: catatan, label: "Catatan kecil (tautan ke Pricelist)", widget: text, required: false }
           - name: testimoni
             label: "Judul Bagian Testimoni"
             widget: object
@@ -157,7 +159,8 @@ collections:
               - { name: estimasi, label: "Estimasi / Keterangan", widget: string }
               - { name: fitur, label: "Isi Paket", widget: list, field: { name: item, label: "Item", widget: string } }
               - { name: label, label: "Label Pita", widget: string, required: false, hint: "Contoh: Paling Lengkap" }
-              - { name: unggulan, label: "Tonjolkan paket ini", widget: boolean, default: false }
+              - { name: unggulan, label: "Tonjolkan paket ini (tampil di samping judul beranda)", widget: boolean, default: false, hint: "Aktifkan hanya untuk SATU paket." }
+              - { name: tampil_di_beranda, label: "Tampilkan di bagian harga beranda", widget: boolean, default: false }
               - { name: tombol, label: "Teks Tombol", widget: string, default: "Pesan Sekarang" }
           - name: custom
             label: "Pricelist Desain Custom"
@@ -278,6 +281,7 @@ collections:
     summary: "{{judul}}"
     fields:
       - { name: judul, label: "Nama Layanan", widget: string }
+      - { name: unggulan, label: "Layanan utama (kartu besar & harga ditampilkan)", widget: boolean, default: false }
       - { name: urutan, label: "Urutan", widget: number, value_type: int, default: 10 }
       - { name: ikon, label: "Ikon", widget: select, options: [ { label: "Pena", value: pena }, { label: "Lapisan", value: lapisan }, { label: "Palet", value: palet }, { label: "Gambar", value: kit }, { label: "Presentasi", value: presentasi }, { label: "Chat", value: chat } ] }
       - { name: ringkasan, label: "Ringkasan", widget: text }

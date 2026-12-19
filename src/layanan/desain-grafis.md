@@ -1,5 +1,6 @@
 ---
 judul: Desain Grafis
+unggulan: false
 urutan: 3
 ikon: palet
 ringkasan: Desain menu, kartu nama, packaging, banner, poster, brosur, hingga company profile.

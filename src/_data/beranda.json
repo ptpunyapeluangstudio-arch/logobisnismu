@@ -1,26 +1,43 @@
 {
   "hero": {
-    "label": "Logo Design & Branding",
+    "label": "Jasa Desain Logo Profesional",
     "judul": "Bangun Identitas Brand yang **Profesional** dan **Berkarakter.**",
-    "deskripsi": "Solusi desain logo dan branding untuk membantu bisnis tampil lebih profesional, menarik, dan mudah dikenali.",
-    "tombol_utama": "Konsultasi Gratis",
+    "deskripsi": "Jasa desain logo custom untuk UMKM dan bisnis. Bantu bisnis Anda tampil lebih profesional, menarik, dan mudah dikenali.",
+    "tombol_utama": "Pesan Logo Sekarang",
     "tombol_kedua": "Lihat Portofolio",
-    "gambar": ""
+    "gambar": "",
+    "tampilkan_kartu_harga": true
   },
   "keunggulan_singkat": [
-    { "ikon": "pena", "judul": "Custom Design", "teks": "Dibuat khusus" },
-    { "ikon": "tag", "judul": "Harga Transparan", "teks": "Mulai Rp50.000" },
-    { "ikon": "jam", "judul": "Proses Cepat", "teks": "Estimasi 1–5 hari" },
-    { "ikon": "chat", "judul": "Konsultasi Gratis", "teks": "Via WhatsApp" }
+    {
+      "ikon": "pena",
+      "judul": "Logo Custom",
+      "teks": "Dibuat dari nol"
+    },
+    {
+      "ikon": "presentasi",
+      "judul": "2 Opsi Logo",
+      "teks": "Pilih yang paling cocok"
+    },
+    {
+      "ikon": "jam",
+      "judul": "Selesai 1–2 Hari",
+      "teks": "Proses cepat"
+    },
+    {
+      "ikon": "chat",
+      "judul": "Konsultasi Gratis",
+      "teks": "Via WhatsApp"
+    }
   ],
   "intro": {
     "label": "Tentang LogoBisnismu",
-    "judul": "Brand yang Kuat Dimulai dari Identitas yang Tepat.",
-    "teks": "LogoBisnismu membantu pelaku usaha, UMKM, hingga perusahaan membangun identitas visual melalui desain yang sesuai karakter dan kebutuhan bisnis. Setiap desain dibuat dari nol, berdasarkan cerita dan tujuan bisnis Anda."
+    "judul": "Brand yang Kuat Dimulai dari Logo yang Tepat.",
+    "teks": "LogoBisnismu membantu pelaku usaha, UMKM, hingga perusahaan memiliki logo yang sesuai karakter dan kebutuhan bisnis. Setiap logo dirancang dari nol, lengkap dengan filosofi dan mockup penerapannya."
   },
   "layanan": {
     "label": "Layanan Kami",
-    "judul": "Solusi Visual untuk Setiap Tahap Perkembangan Bisnis."
+    "judul": "Spesialis Desain Logo, Siap Mendukung Brand Anda."
   },
   "portofolio": {
     "label": "Portofolio",
@@ -31,28 +48,64 @@
     "label": "Mengapa LogoBisnismu",
     "judul": "Alasan Bisnis Memilih Kami.",
     "poin": [
-      { "ikon": "pena", "judul": "Custom Design", "teks": "Setiap desain dibuat khusus, bukan dari template siap pakai." },
-      { "ikon": "presentasi", "judul": "Presentasi Profesional", "teks": "Hasil desain dipresentasikan lengkap dengan mockup dan filosofinya." },
-      { "ikon": "file", "judul": "File Sesuai Paket", "teks": "File final diserahkan sesuai fasilitas paket yang dipilih." },
-      { "ikon": "tag", "judul": "Harga Transparan", "teks": "Harga jelas sejak awal, tanpa biaya tersembunyi." },
-      { "ikon": "chat", "judul": "Komunikasi Mudah", "teks": "Konsultasi dan diskusi desain cukup melalui WhatsApp." }
+      {
+        "ikon": "pena",
+        "judul": "Custom Design",
+        "teks": "Setiap desain dibuat khusus, bukan dari template siap pakai."
+      },
+      {
+        "ikon": "presentasi",
+        "judul": "Presentasi Profesional",
+        "teks": "Hasil desain dipresentasikan lengkap dengan mockup dan filosofinya."
+      },
+      {
+        "ikon": "file",
+        "judul": "File Sesuai Paket",
+        "teks": "File final diserahkan sesuai fasilitas paket yang dipilih."
+      },
+      {
+        "ikon": "tag",
+        "judul": "Harga Transparan",
+        "teks": "Harga jelas sejak awal, tanpa biaya tersembunyi."
+      },
+      {
+        "ikon": "chat",
+        "judul": "Komunikasi Mudah",
+        "teks": "Konsultasi dan diskusi desain cukup melalui WhatsApp."
+      }
     ]
   },
   "proses": {
     "label": "Proses Kerja",
     "judul": "Lima Langkah Menuju Identitas Baru.",
     "langkah": [
-      { "judul": "Konsultasi", "teks": "Ceritakan bisnis dan kebutuhan desain Anda melalui WhatsApp." },
-      { "judul": "Briefing", "teks": "Kami merangkum karakter, target pasar, dan preferensi visual." },
-      { "judul": "Proses Desain", "teks": "Desainer mengerjakan konsep sesuai brief yang disepakati." },
-      { "judul": "Review", "teks": "Anda meninjau hasil dan mengajukan revisi sesuai ketentuan paket." },
-      { "judul": "Final Delivery", "teks": "File final dikirim dan siap digunakan untuk bisnis Anda." }
+      {
+        "judul": "Konsultasi",
+        "teks": "Ceritakan bisnis dan kebutuhan desain Anda melalui WhatsApp."
+      },
+      {
+        "judul": "Briefing",
+        "teks": "Kami merangkum karakter, target pasar, dan preferensi visual."
+      },
+      {
+        "judul": "Proses Desain",
+        "teks": "Desainer mengerjakan konsep sesuai brief yang disepakati."
+      },
+      {
+        "judul": "Review",
+        "teks": "Anda meninjau hasil dan mengajukan revisi sesuai ketentuan paket."
+      },
+      {
+        "judul": "Final Delivery",
+        "teks": "File final dikirim dan siap digunakan untuk bisnis Anda."
+      }
     ]
   },
   "harga": {
-    "label": "Pricelist",
-    "judul": "Identitas Profesional Tidak Harus Rumit.",
-    "teks": "Temukan paket desain yang sesuai dengan kebutuhan dan anggaran bisnis Anda."
+    "label": "Harga Desain Logo",
+    "judul": "Logo Profesional Cukup Rp200.000.",
+    "teks": "Satu paket lengkap untuk bisnis yang ingin tampil profesional tanpa biaya besar. Tanpa biaya tersembunyi.",
+    "catatan": "Butuh kartu nama, kop surat, atau desain lainnya? Paket branding dan desain custom tersedia di halaman Pricelist."
   },
   "testimoni": {
     "label": "Testimoni",
@@ -64,7 +117,7 @@
     "jumlah": 5
   },
   "cta": {
-    "judul": "Saatnya Bisnismu Memiliki Identitas yang Lebih Profesional.",
+    "judul": "Saatnya Bisnismu Punya Logo yang Lebih Profesional.",
     "tombol": "Konsultasi Gratis via WhatsApp"
   }
 }

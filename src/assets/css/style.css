@@ -373,6 +373,38 @@ a.kontak__item:hover { border-color: var(--teal); }
   .filter__btn { flex: none; }
   .btn-row .btn { flex: 1; }
 }
+/* ---------- Fokus logo & Rp200.000 ---------- */
+.hero__harga { justify-self: end; width: 100%; max-width: 380px; }
+.harga-kartu--hero { box-shadow: 0 20px 50px rgba(11, 28, 44, .12); background: #fff; }
+.harga-kartu--hero .harga-kartu__harga { font-size: 2.6rem; }
+.layanan-fokus { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 20px; }
+.layanan-kartu--utama { grid-row: span 2; position: relative; padding: 36px; border: 1.5px solid var(--teal); background: linear-gradient(180deg, var(--teal-25), #fff); }
+.layanan-kartu--utama h3 { font-size: 1.6rem; }
+.layanan-kartu--utama p { flex: 0; font-size: 1rem; }
+.layanan-kartu--utama .cek { margin: 6px 0 8px; flex: 1; }
+.layanan-kartu--utama .layanan-kartu__harga { font-size: 1.6rem; font-weight: 800; color: var(--teal-600); }
+.layanan-kartu--utama .layanan-kartu__harga small { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.layanan-kartu__tag { position: absolute; top: 36px; right: 36px; font-size: .75rem; font-weight: 700; color: #fff; background: var(--teal); padding: 4px 12px; border-radius: 99px; }
+.layanan-baris--utama { border: 1.5px solid var(--teal); background: var(--teal-25); }
+.harga-preview { grid-template-columns: 1.2fr 1fr; gap: 56px; }
+.harga-preview__kartu { max-width: 420px; width: 100%; justify-self: end; }
+.harga-preview__poin { margin: 0 0 20px; }
+.harga-preview__intro .link-arrow { font-size: .875rem; }
+@media (max-width: 1080px) {
+  .harga-preview { grid-template-columns: 1fr; gap: 32px; }
+  .harga-preview__kartu { justify-self: start; }
+}
+@media (max-width: 960px) {
+  .hero__harga { justify-self: start; max-width: 420px; }
+  .layanan-fokus { grid-template-columns: 1fr 1fr; }
+  .layanan-kartu--utama { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .layanan-fokus { grid-template-columns: 1fr; }
+  .layanan-kartu--utama { padding: 26px; }
+  .layanan-kartu__tag { position: static; align-self: flex-start; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }

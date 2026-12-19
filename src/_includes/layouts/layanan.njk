@@ -14,8 +14,13 @@ schemaTipe: layanan
   <div class="wrap layout-sidebar">
     <article class="prose">{{ content | safe }}</article>
     <aside class="sidebar-kartu">
-      <p class="muted small">Mulai dari</p>
+      {%- if unggulan %}
+      <p class="muted small">Harga paket</p>
       <p class="harga-teks harga-teks--lg">{{ harga_mulai | rupiah }}</p>
+      <p class="muted small">2 opsi logo · selesai 1–2 hari</p>
+      {%- else %}
+      <p class="muted small">Harga menyesuaikan kebutuhan. Rincian lengkap ada di halaman Pricelist.</p>
+      {%- endif %}
       {%- if cakupan %}
       <h2 class="h4">Cakupan layanan</h2>
       <ul class="cek">{% for c in cakupan %}<li>{{ ikon("check", "ikon ikon--sm") }} {{ c }}</li>{% endfor %}</ul>
