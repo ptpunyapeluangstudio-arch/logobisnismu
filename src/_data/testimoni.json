@@ -1,0 +1,8 @@
+{
+  "tampilkan": true,
+  "daftar": [
+    { "nama": "Nama Klien", "bisnis": "Nama Bisnis (contoh)", "layanan": "Paket Logo UMKM", "rating": 5, "foto": "", "isi": "Contoh testimoni. Ganti dengan ulasan asli dari klien melalui dashboard admin sebelum website dipublikasikan." },
+    { "nama": "Nama Klien", "bisnis": "Nama Bisnis (contoh)", "layanan": "Paket Branding Bisnis", "rating": 5, "foto": "", "isi": "Contoh testimoni kedua. Tuliskan pengalaman klien menggunakan layanan LogoBisnismu." },
+    { "nama": "Nama Klien", "bisnis": "Nama Bisnis (contoh)", "layanan": "Desain Custom", "rating": 5, "foto": "", "isi": "Contoh testimoni ketiga. Testimoni bisa ditambah, diubah, atau dihapus kapan saja." }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#FFFFFF"/>
+<rect x="384.0" y="248.4" width="432.0" height="259.2" rx="14.4" fill="#fff" stroke="#0B1C2C" stroke-width="3"/><rect x="427.20000000000005" y="306.0" width="72.0" height="72.0" fill="#0B1C2C"/><rect x="427.20000000000005" y="414.0" width="230.4" height="17.28" fill="#0B1C2C"/><rect x="427.20000000000005" y="450.0" width="158.4" height="14.4" fill="#0B1C2C" opacity=".5"/>
+<text x="600.0" y="680.4000000000001" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="9" fill="#0B1C2C">KARTU NAMA AKSARA</text>
+<text x="600.0" y="752.4000000000001" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="7" fill="#0B1C2C" opacity=".7">KARTU NAMA</text>
+<text x="1164" y="868" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0B1C2C" opacity=".45">contoh karya</text>
+</svg>

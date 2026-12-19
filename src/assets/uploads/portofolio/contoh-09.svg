@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+<rect width="1200" height="1600" fill="#FFFFFF"/>
+<rect x="408.0" y="614.4" width="67.19999999999999" height="67.19999999999999" fill="#0B7C89"/><rect x="408.0" y="729.6" width="384.0" height="13.440000000000001" fill="#0B7C89" opacity=".35"/><rect x="408.0" y="771.84" width="384.0" height="13.440000000000001" fill="#0B7C89" opacity=".35"/><rect x="408.0" y="814.08" width="384.0" height="13.440000000000001" fill="#0B7C89" opacity=".35"/><rect x="408.0" y="856.32" width="384.0" height="13.440000000000001" fill="#0B7C89" opacity=".35"/>
+<text x="600.0" y="1075.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="8" fill="#0B7C89">KOP SURAT MITRA KARYA</text>
+<text x="600.0" y="1171.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="33" letter-spacing="10" fill="#0B7C89" opacity=".7">KOP SURAT</text>
+<text x="1164" y="1568" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#0B7C89" opacity=".45">contoh karya</text>
+</svg>

@@ -1,0 +1,9 @@
+{%- from "partials/ikon.njk" import ikon -%}
+<section class="seksi seksi--cta">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="h2">{{ beranda.cta.judul }}</h2>
+      <a class="btn btn--primary btn--lg" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">{{ ikon("wa", "ikon ikon--sm") }} {{ beranda.cta.tombol }} {{ ikon("arrow", "ikon ikon--sm") }}</a>
+    </div>
+  </div>
+</section>

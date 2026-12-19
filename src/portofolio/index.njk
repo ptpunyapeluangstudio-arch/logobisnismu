@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+permalink: /portofolio/
+judul: Portofolio
+seo_judul: Portofolio Desain Logo & Branding
+seo_deskripsi: Lihat portofolio desain logo, branding kit, kemasan, poster, menu, dan desain grafis lainnya dari LogoBisnismu.
+---
+{%- from "partials/seksi.njk" import pageHero -%}
+{{ pageHero("Portofolio", "Ide Berbeda. Identitas yang Punya Karakter.", "Pilih kategori untuk melihat karya sesuai kebutuhan Anda. Klik gambar untuk melihat lebih besar.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    {%- set karya = collections.portofolio -%}
+    {%- set denganFilter = true -%}
+    {% include "partials/galeri.njk" %}
+    <p class="galeri__kosong" data-kosong hidden>Belum ada karya di kategori ini.</p>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

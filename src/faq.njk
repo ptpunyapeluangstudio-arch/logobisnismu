@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+permalink: /faq/
+judul: FAQ
+seo_judul: FAQ – Pertanyaan Seputar Pemesanan Desain
+seo_deskripsi: Jawaban atas pertanyaan seputar pemesanan, revisi, waktu pengerjaan, file, dan pembayaran di LogoBisnismu.
+---
+{%- from "partials/seksi.njk" import pageHero, daftarFaq -%}
+{{ pageHero("FAQ", "Pertanyaan yang Sering Diajukan.", "Belum menemukan jawaban? Tanyakan langsung kepada tim kami melalui WhatsApp.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap wrap--mid">{{ daftarFaq(faq.daftar) }}</div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in faq.daftar %}{"@type":"Question","name":{{ f.tanya | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.jawab | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% include "partials/cta.njk" %}

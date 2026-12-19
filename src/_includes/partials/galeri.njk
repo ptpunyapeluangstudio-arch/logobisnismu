@@ -1,0 +1,23 @@
+{#- Variabel: karya (list), denganFilter (bool) -#}
+{%- if denganFilter %}
+<div class="filter" role="toolbar" aria-label="Filter kategori portofolio" data-filter>
+  <button type="button" class="filter__btn is-active" data-kat="semua" aria-pressed="true">Semua</button>
+  {%- for k in portofolioKategori.daftar %}
+  {%- if karya | jumlahKategori(k.slug) %}
+  <button type="button" class="filter__btn" data-kat="{{ k.slug }}" aria-pressed="false">{{ k.nama }}</button>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- endif %}
+<div class="galeri{% if not denganFilter %} galeri--grid{% endif %}" data-galeri>
+  {%- asyncEach k in karya %}
+  {%- set namaKat = k.data.kategori | namaKategori(portofolioKategori.daftar) %}
+  <figure class="galeri__item" data-kat="{{ k.data.kategori }}">
+    <a href="{% imageUrl k.data.gambar %}" class="galeri__link" data-lightbox data-caption="{{ k.data.judul }}{% if namaKat %} · {{ namaKat }}{% endif %}{% if k.data.tahun %} · {{ k.data.tahun }}{% endif %}">
+      {% image k.data.gambar, k.data.judul + (" – " + namaKat if namaKat else ""), "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" %}
+      <span class="galeri__zoom" aria-hidden="true">+</span>
+    </a>
+    <figcaption><strong>{{ k.data.judul }}</strong><span>{{ namaKat }}{% if k.data.tahun %} · {{ k.data.tahun }}{% endif %}</span></figcaption>
+  </figure>
+  {%- endeach %}
+</div>

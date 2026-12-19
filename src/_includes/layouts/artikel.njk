@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+schemaTipe: artikel
+---
+{%- from "partials/ikon.njk" import ikon -%}
+<article>
+  <header class="page-hero page-hero--artikel">
+    <div class="wrap wrap--narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/artikel/">Artikel</a></nav>
+      <h1 class="h1">{{ judul }}</h1>
+      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | tanggal }}</time>{% if penulis %} · {{ penulis }}{% endif %}</p>
+    </div>
+  </header>
+  {%- if gambar %}<div class="wrap wrap--narrow artikel__gambar">{% image gambar, judul, "(min-width: 800px) 760px, 100vw", "", false %}</div>{% endif %}
+  <div class="wrap wrap--narrow prose">{{ content | safe }}</div>
+  <div class="wrap wrap--narrow">
+    <aside class="artikel-cta">
+      <div><strong>Butuh logo atau branding untuk bisnis Anda?</strong><p>Konsultasikan gratis dengan tim LogoBisnismu.</p></div>
+      <a class="btn btn--primary" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">Konsultasi via WhatsApp {{ ikon("arrow", "ikon ikon--sm") }}</a>
+    </aside>
+  </div>
+</article>
+{%- set lain = [] -%}
+{%- for a in collections.artikel %}{% if a.url != page.url and lain.length < 3 %}{% set lain = (lain.push(a), lain) %}{% endif %}{% endfor -%}
+{%- if lain.length %}
+<section class="seksi">
+  <div class="wrap">
+    <div class="seksi__head"><div><p class="eyebrow">Artikel</p><h2 class="h2">Baca Juga</h2></div></div>
+    <div class="grid grid--3">
+      {%- for a in lain %}
+      <a class="artikel-kartu" href="{{ a.url }}">
+        <time datetime="{{ a.date | isoDate }}">{{ a.date | tanggal }}</time>
+        <h3>{{ a.data.judul }}</h3>
+        <p>{{ a.data.ringkasan }}</p>
+        <span class="link-arrow">Baca {{ ikon("arrow", "ikon ikon--sm") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

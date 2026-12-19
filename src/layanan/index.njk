@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+permalink: /layanan/
+judul: Layanan
+seo_judul: Layanan Desain Logo, Branding & Desain Grafis
+seo_deskripsi: Layanan desain logo, branding bisnis, dan desain grafis custom dari LogoBisnismu. Harga transparan, konsultasi gratis via WhatsApp.
+eleventyExcludeFromCollections: ["layanan"]
+---
+{%- from "partials/ikon.njk" import ikon -%}
+{%- from "partials/seksi.njk" import pageHero -%}
+{{ pageHero("Layanan Kami", "Solusi Visual untuk Setiap Tahap Perkembangan Bisnis.", "Dari logo pertama hingga identitas brand yang lengkap, kami siap membantu bisnis Anda tampil profesional.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    <div class="layanan-list">
+      {%- for l in collections.layanan %}
+      <article class="layanan-baris">
+        <span class="layanan-kartu__ikon">{{ ikon(l.data.ikon, "ikon ikon--lg") }}</span>
+        <div>
+          <h2 class="h3"><a href="{{ l.url }}">{{ l.data.judul }}</a></h2>
+          <p>{{ l.data.ringkasan }}</p>
+          <ul class="chip-list">{% for c in l.data.cakupan %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+        <div class="layanan-baris__aksi">
+          <p class="muted small">Mulai dari</p>
+          <p class="harga-teks">{{ l.data.harga_mulai | rupiah }}</p>
+          <a class="btn btn--outline btn--sm" href="{{ l.url }}">Detail Layanan {{ ikon("arrow", "ikon ikon--sm") }}</a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

@@ -1,0 +1,49 @@
+{
+  "paket": [
+    {
+      "nama": "Paket Logo UMKM",
+      "harga": 200000,
+      "awalan": "",
+      "estimasi": "Estimasi pengerjaan 1–2 hari",
+      "fitur": ["2 opsi logo", "Desain eye-catching", "File HD jernih", "Free mockup", "Free filosofi logo", "Free revisi"],
+      "label": "",
+      "unggulan": false,
+      "tombol": "Pesan Sekarang"
+    },
+    {
+      "nama": "Paket Branding Bisnis",
+      "harga": 500000,
+      "awalan": "",
+      "estimasi": "Estimasi pengerjaan 3–5 hari",
+      "fitur": ["2 opsi logo", "Kartu nama", "Kop surat", "Stempel", "Poster promosi", "Brand guidelines"],
+      "label": "Paling Lengkap",
+      "unggulan": true,
+      "tombol": "Pesan Sekarang"
+    },
+    {
+      "nama": "Desain Custom",
+      "harga": 50000,
+      "awalan": "Mulai",
+      "estimasi": "Untuk berbagai kebutuhan desain",
+      "fitur": ["Daftar menu & kartu nama", "Poster, banner & spanduk", "Packaging & kaos", "Brosur & company profile"],
+      "label": "",
+      "unggulan": false,
+      "tombol": "Konsultasi Sekarang"
+    }
+  ],
+  "custom": [
+    { "layanan": "Daftar Menu", "harga": 50000 },
+    { "layanan": "Kartu Nama", "harga": 50000 },
+    { "layanan": "Kop Surat", "harga": 50000 },
+    { "layanan": "ID Card + Lanyard", "harga": 60000 },
+    { "layanan": "Packaging", "harga": 60000 },
+    { "layanan": "X Banner / Spanduk", "harga": 60000 },
+    { "layanan": "Poster Promosi", "harga": 75000 },
+    { "layanan": "Sertifikat", "harga": 100000 },
+    { "layanan": "Kalender", "harga": 100000 },
+    { "layanan": "Brosur 6 halaman", "harga": 125000 },
+    { "layanan": "Kaos / Jersey", "harga": 125000 },
+    { "layanan": "Company Profile 6 halaman (PDF)", "harga": 200000 }
+  ],
+  "catatan": "Harga berlaku untuk satu desain. Detail revisi, format file, dan hak penggunaan dijelaskan saat konsultasi sebelum pengerjaan dimulai."
+}

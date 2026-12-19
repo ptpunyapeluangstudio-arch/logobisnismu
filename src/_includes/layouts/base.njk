@@ -1,0 +1,72 @@
+{%- set judulHalaman = (seo_judul or judul) -%}
+{%- set fullTitle = (judulHalaman + " | " + site.nama) if judulHalaman else (site.tagline + " | " + site.nama) -%}
+{%- set desk = seo_deskripsi or ringkasan or site.deskripsi -%}
+{%- set kanonik = site.url + page.url -%}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ desk | excerpt(170) }}">
+  <link rel="canonical" href="{{ kanonik }}">
+  <meta property="og:type" content="{{ 'article' if schemaTipe == 'artikel' else 'website' }}">
+  <meta property="og:site_name" content="{{ site.nama }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ desk | excerpt(170) }}">
+  <meta property="og:url" content="{{ kanonik }}">
+  <meta property="og:image" content="{{ site.url }}{% if gambar %}{% imageUrl gambar %}{% else %}{{ site.gambar_share }}{% endif %}">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F9BAA">
+  {%- if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ build.versi }}">
+  <script type="application/ld+json">
+  {%- set org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": site.nama,
+    "url": site.url,
+    "logo": site.url + site.logo,
+    "parentOrganization": { "@type": "Organization", "name": site.perusahaan },
+    "contactPoint": { "@type": "ContactPoint", "telephone": site.whatsapp, "contactType": "customer service", "availableLanguage": "Indonesian" },
+    "sameAs": ["https://instagram.com/" + site.instagram]
+  } -%}
+  {{ org | json | safe }}
+  </script>
+  {%- if page.url != "/" %}
+  {%- set segs = page.url.split("/") | reject("equalto", "") -%}
+  {%- set namaSeksi = { "layanan": "Layanan", "artikel": "Artikel", "portofolio": "Portofolio" } -%}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Beranda","item":"{{ site.url }}/"}
+    {%- if segs.length > 1 and namaSeksi[segs[0]] %},{"@type":"ListItem","position":2,"name":"{{ namaSeksi[segs[0]] }}","item":"{{ site.url }}/{{ segs[0] }}/"}{% endif %}
+    ,{"@type":"ListItem","position":{{ 3 if (segs.length > 1 and namaSeksi[segs[0]]) else 2 }},"name":{{ (judul or "Halaman") | json | safe }},"item":"{{ kanonik }}"}
+  ]}
+  </script>
+  {%- endif %}
+  {%- if schemaTipe == "artikel" %}
+  <script type="application/ld+json">
+  {{ { "@context": "https://schema.org", "@type": "Article", "headline": judul, "description": ringkasan, "datePublished": page.date | isoDate, "author": { "@type": "Organization", "name": penulis or site.nama }, "publisher": { "@type": "Organization", "name": site.nama, "logo": { "@type": "ImageObject", "url": site.url + site.logo } }, "mainEntityOfPage": kanonik } | json | safe }}
+  </script>
+  {%- elif schemaTipe == "layanan" %}
+  <script type="application/ld+json">
+  {{ { "@context": "https://schema.org", "@type": "Service", "name": judul, "description": ringkasan, "provider": { "@type": "Organization", "name": site.nama, "url": site.url }, "areaServed": "ID", "offers": { "@type": "Offer", "price": harga_mulai, "priceCurrency": "IDR" } } | json | safe }}
+  </script>
+  {%- endif %}
+  {%- if site.google_analytics_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.google_analytics_id }}');</script>
+  {%- endif %}
+</head>
+<body>
+  {% include "partials/header.njk" %}
+  <main id="konten">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  <script src="/assets/js/main.js?v={{ build.versi }}" defer></script>
+</body>
+</html>

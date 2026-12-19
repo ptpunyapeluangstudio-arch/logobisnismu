@@ -1,0 +1,11 @@
+{
+  "daftar": [
+    { "tanya": "Bagaimana cara memesan?", "jawab": "Hubungi tim kami melalui WhatsApp dan sampaikan layanan yang dibutuhkan. Kami akan membantu memilih paket yang sesuai, lalu pengerjaan dimulai setelah brief dan pembayaran disepakati." },
+    { "tanya": "Apakah desain dibuat secara custom?", "jawab": "Ya. Setiap desain dibuat khusus berdasarkan brief, karakter, dan kebutuhan bisnis Anda, bukan dari template siap pakai." },
+    { "tanya": "Berapa lama proses pengerjaan?", "jawab": "Mengikuti estimasi paket: Paket Logo UMKM 1–2 hari dan Paket Branding Bisnis 3–5 hari. Untuk desain custom, estimasi disampaikan saat konsultasi." },
+    { "tanya": "Apakah bisa revisi?", "jawab": "Bisa. Jumlah dan ketentuan revisi mengikuti paket yang dipilih dan akan dijelaskan sebelum pengerjaan dimulai." },
+    { "tanya": "Format file apa saja yang didapatkan?", "jawab": "File final diberikan sesuai fasilitas paket dan kesepakatan sebelum pengerjaan." },
+    { "tanya": "Apakah desain bisa digunakan secara komersial?", "jawab": "Hak penggunaan dan kepemilikan karya dijelaskan dalam ketentuan layanan. Silakan konsultasikan kebutuhan Anda dengan tim kami." },
+    { "tanya": "Bagaimana sistem pembayarannya?", "jawab": "Detail metode dan tahapan pembayaran akan diinformasikan oleh tim kami melalui WhatsApp saat pemesanan." }
+  ]
+}

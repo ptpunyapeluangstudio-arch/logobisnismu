@@ -1,0 +1,18 @@
+{
+  "daftar": [
+    { "slug": "logo-design", "nama": "Logo Design" },
+    { "slug": "branding-kit", "nama": "Branding Kit" },
+    { "slug": "daftar-menu", "nama": "Daftar Menu" },
+    { "slug": "kartu-nama", "nama": "Kartu Nama" },
+    { "slug": "kop-surat", "nama": "Kop Surat" },
+    { "slug": "id-card-lanyard", "nama": "ID Card & Lanyard" },
+    { "slug": "packaging", "nama": "Packaging" },
+    { "slug": "x-banner-spanduk", "nama": "X Banner & Spanduk" },
+    { "slug": "poster-promosi", "nama": "Poster Promosi" },
+    { "slug": "sertifikat", "nama": "Sertifikat" },
+    { "slug": "kalender", "nama": "Kalender" },
+    { "slug": "brosur", "nama": "Brosur" },
+    { "slug": "kaos-jersey", "nama": "Kaos & Jersey" },
+    { "slug": "company-profile", "nama": "Company Profile" }
+  ]
+}

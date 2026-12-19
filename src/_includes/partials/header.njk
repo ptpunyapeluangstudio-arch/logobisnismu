@@ -1,0 +1,36 @@
+{%- from "partials/ikon.njk" import ikon -%}
+{%- set menu = [
+  { url: "/", label: "Beranda" },
+  { url: "/layanan/", label: "Layanan", sub: true },
+  { url: "/portofolio/", label: "Portofolio" },
+  { url: "/pricelist/", label: "Pricelist" },
+  { url: "/tentang-kami/", label: "Tentang Kami" },
+  { url: "/artikel/", label: "Artikel" },
+  { url: "/kontak/", label: "Kontak" }
+] -%}
+<a class="skip" href="#konten">Langsung ke konten</a>
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a class="brand" href="/" aria-label="{{ site.nama }} – Beranda">
+      <img src="{{ site.logo }}" alt="{{ site.nama }}" width="150" height="36">
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <ul>
+        {%- for m in menu %}
+        {%- set aktif = (page.url == m.url) or (m.url != "/" and page.url.startsWith(m.url)) %}
+        <li{% if m.sub %} class="has-sub"{% endif %}>
+          <a href="{{ m.url }}"{% if aktif %} aria-current="page"{% endif %}>{{ m.label }}{% if m.sub %} {{ ikon("chevron", "ikon ikon--xs") }}{% endif %}</a>
+          {%- if m.sub %}
+          <ul class="sub">
+            {%- for l in collections.layanan %}<li><a href="{{ l.url }}">{{ l.data.judul }}</a></li>{% endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <a class="btn btn--primary nav__cta-mobile" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">Konsultasi Gratis {{ ikon("arrow", "ikon ikon--sm") }}</a>
+    </nav>
+    <a class="btn btn--primary btn--sm header__cta" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">Konsultasi Gratis {{ ikon("arrow", "ikon ikon--sm") }}</a>
+    <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Buka menu" data-nav-toggle>{{ ikon("menu") }}</button>
+  </div>
+</header>

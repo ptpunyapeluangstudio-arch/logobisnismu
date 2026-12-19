@@ -1,0 +1,137 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{%- from "partials/ikon.njk" import ikon -%}
+{%- from "partials/seksi.njk" import judulSeksi, kartuHarga, daftarFaq, kartuTestimoni -%}
+{%- set b = beranda -%}
+
+<section class="hero">
+  <div class="hero__deco" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap hero__in{% if not b.hero.gambar %} hero__in--solo{% endif %}">
+    <div class="hero__teks">
+      <p class="pill">{{ b.hero.label }}</p>
+      <h1 class="hero__judul">{{ b.hero.judul | mdInline | safe }}</h1>
+      <p class="lead">{{ b.hero.deskripsi }}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">{{ b.hero.tombol_utama }} {{ ikon("arrow", "ikon ikon--sm") }}</a>
+        <a class="btn btn--outline btn--lg" href="/portofolio/">{{ b.hero.tombol_kedua }}</a>
+      </div>
+    </div>
+    {%- if b.hero.gambar %}
+    <div class="hero__media">{% image b.hero.gambar, site.nama, "(min-width: 960px) 45vw, 100vw", "", false %}</div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="trust" aria-label="Keunggulan">
+  <div class="wrap trust__in">
+    {%- for k in b.keunggulan_singkat %}
+    <div class="trust__item">{{ ikon(k.ikon, "ikon ikon--lg") }}<p><strong>{{ k.judul }}</strong><span>{{ k.teks }}</span></p></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wrap intro">
+    <div>
+      <p class="eyebrow">{{ b.intro.label }}</p>
+      <h2 class="h2">{{ b.intro.judul }}</h2>
+    </div>
+    <p class="intro__teks">{{ b.intro.teks }}</p>
+  </div>
+</section>
+
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    {{ judulSeksi(b.layanan.label, b.layanan.judul, "/layanan/", "Lihat Semua Layanan") }}
+    <div class="grid grid--3">
+      {%- for l in collections.layanan %}
+      <a class="layanan-kartu" href="{{ l.url }}">
+        <span class="layanan-kartu__ikon">{{ ikon(l.data.ikon, "ikon ikon--lg") }}</span>
+        <h3>{{ l.data.judul }}</h3>
+        <p>{{ l.data.ringkasan }}</p>
+        <span class="layanan-kartu__harga">Mulai {{ l.data.harga_mulai | rupiah }}</span>
+        <span class="link-arrow">Selengkapnya {{ ikon("arrow", "ikon ikon--sm") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="seksi seksi--alt">
+  <div class="wrap">
+    {{ judulSeksi(b.portofolio.label, b.portofolio.judul, "/portofolio/", "Lihat Semua Portofolio") }}
+    {%- set pilihan = collections.portofolio | whereData("unggulan", true) -%}
+    {%- if not pilihan.length %}{% set pilihan = collections.portofolio %}{% endif -%}
+    {%- set karya = pilihan | limit(b.portofolio.jumlah or 8) -%}
+    {%- set denganFilter = false -%}
+    {% include "partials/galeri.njk" %}
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wrap">
+    {{ judulSeksi(b.mengapa.label, b.mengapa.judul) }}
+    <div class="grid grid--5">
+      {%- for m in b.mengapa.poin %}
+      <div class="fitur">
+        <span class="fitur__ikon">{{ ikon(m.ikon, "ikon") }}</span>
+        <h3>{{ m.judul }}</h3>
+        <p>{{ m.teks }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="seksi seksi--dark">
+  <div class="wrap">
+    {{ judulSeksi(b.proses.label, b.proses.judul) }}
+    <ol class="proses">
+      {%- for s in b.proses.langkah %}
+      <li><span class="proses__no">{{ "0" if loop.index < 10 }}{{ loop.index }}</span><h3>{{ s.judul }}</h3><p>{{ s.teks }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wrap harga-preview">
+    <div class="harga-preview__intro">
+      <p class="eyebrow">{{ b.harga.label }}</p>
+      <h2 class="h2">{{ b.harga.judul }}</h2>
+      <p>{{ b.harga.teks }}</p>
+      <a class="btn btn--primary" href="/pricelist/">Lihat Detail Harga {{ ikon("arrow", "ikon ikon--sm") }}</a>
+    </div>
+    <div class="grid grid--3 harga-grid">
+      {%- for p in harga.paket %}{{ kartuHarga(p, site) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="seksi seksi--alt">
+  <div class="wrap dua-kolom">
+    {%- if testimoni.tampilkan and testimoni.daftar.length %}
+    <div>
+      {{ judulSeksi(b.testimoni.label, b.testimoni.judul) }}
+      <div class="testi-slider" data-slider>
+        <div class="testi-slider__track" data-track>
+          {%- for t in testimoni.daftar %}{{ kartuTestimoni(t) }}{% endfor %}
+        </div>
+        {%- if testimoni.daftar.length > 1 %}
+        <div class="testi-slider__dots" data-dots>
+          {%- for t in testimoni.daftar %}<button type="button" aria-label="Testimoni {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endif %}
+    <div>
+      {{ judulSeksi(b.faq.label, b.faq.judul, "/faq/", "Semua FAQ") }}
+      {{ daftarFaq(faq.daftar | limit(b.faq.jumlah or 5)) }}
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

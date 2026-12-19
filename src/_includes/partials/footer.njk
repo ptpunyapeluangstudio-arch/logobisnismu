@@ -1,0 +1,41 @@
+{%- from "partials/ikon.njk" import ikon -%}
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="{{ site.logo }}" alt="{{ site.nama }}" width="150" height="36" class="footer__logo">
+      <p>{{ site.deskripsi }}</p>
+      <p class="muted small">{{ site.nama }} adalah layanan di bawah naungan {{ site.perusahaan }}.</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Layanan</h2>
+      <ul>
+        {%- for l in collections.layanan %}<li><a href="{{ l.url }}">{{ l.data.judul }}</a></li>{% endfor %}
+        <li><a href="/pricelist/">Pricelist</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Perusahaan</h2>
+      <ul>
+        <li><a href="/tentang-kami/">Tentang Kami</a></li>
+        <li><a href="/portofolio/">Portofolio</a></li>
+        <li><a href="/artikel/">Artikel</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/kontak/">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Hubungi Kami</h2>
+      <ul class="footer__kontak">
+        <li><a href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">{{ ikon("wa", "ikon ikon--sm") }} {{ site.whatsapp }}</a></li>
+        {%- if site.instagram %}<li><a href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener">{{ ikon("ig", "ikon ikon--sm") }} @{{ site.instagram }}</a></li>{% endif %}
+        {%- if site.email %}<li><a href="mailto:{{ site.email }}">{{ ikon("mail", "ikon ikon--sm") }} {{ site.email }}</a></li>{% endif %}
+        {%- if site.alamat %}<li>{{ ikon("pin", "ikon ikon--sm") }} {{ site.alamat }}</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© {{ build.tahun }} {{ site.nama }} · {{ site.perusahaan }}</p>
+    <p><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-conditions/">Terms &amp; Conditions</a></p>
+  </div>
+</footer>
+<a class="wa-float" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp">{{ ikon("wa") }}</a>

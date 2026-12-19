@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+permalink: /pricelist/
+judul: Pricelist
+seo_judul: Harga Jasa Desain Logo & Branding
+seo_deskripsi: Pricelist LogoBisnismu. Paket Logo UMKM Rp200.000, Paket Branding Bisnis Rp500.000, dan desain custom mulai Rp50.000.
+---
+{%- from "partials/ikon.njk" import ikon -%}
+{%- from "partials/seksi.njk" import pageHero, kartuHarga, judulSeksi -%}
+{{ pageHero("Pricelist", "Identitas Profesional Tidak Harus Rumit.", "Harga transparan untuk setiap kebutuhan desain bisnis Anda.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    <div class="grid grid--3 harga-grid">
+      {%- for p in harga.paket %}{{ kartuHarga(p, site) }}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="seksi seksi--alt">
+  <div class="wrap wrap--mid">
+    {{ judulSeksi("Desain Custom", "Pricelist Desain Grafis.") }}
+    <div class="tabel-harga">
+      {%- for c in harga.custom %}
+      <div class="tabel-harga__baris">
+        <span>{{ c.layanan }}</span>
+        <strong>{{ c.harga | rupiah }}</strong>
+        <a href="{{ site.whatsapp | wa('Halo LogoBisnismu, saya ingin pesan desain ' + c.layanan + '.') }}" target="_blank" rel="noopener" aria-label="Pesan {{ c.layanan }}">Pesan {{ ikon("arrow", "ikon ikon--xs") }}</a>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if harga.catatan %}<p class="muted small catatan">{{ harga.catatan }}</p>{% endif %}
+  </div>
+</section>
+{% include "partials/cta.njk" %}

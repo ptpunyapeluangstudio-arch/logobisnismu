@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+permalink: /kontak/
+judul: Kontak
+seo_judul: Kontak & Konsultasi Gratis
+seo_deskripsi: Hubungi LogoBisnismu untuk konsultasi gratis desain logo dan branding melalui WhatsApp atau Instagram.
+---
+{%- from "partials/ikon.njk" import ikon -%}
+{%- from "partials/seksi.njk" import pageHero -%}
+{{ pageHero("Kontak", "Mari Diskusikan Kebutuhan Bisnis Anda.", "Konsultasi gratis. Isi formulir di bawah dan pesan Anda akan langsung diteruskan ke WhatsApp kami.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap kontak">
+    <div class="kontak__info">
+      <a class="kontak__item" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">
+        <span class="fitur__ikon">{{ ikon("wa") }}</span><span><strong>WhatsApp</strong>{{ site.whatsapp }}</span>
+      </a>
+      {%- if site.instagram %}
+      <a class="kontak__item" href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener">
+        <span class="fitur__ikon">{{ ikon("ig") }}</span><span><strong>Instagram</strong>@{{ site.instagram }}</span>
+      </a>
+      {%- endif %}
+      {%- if site.email %}
+      <a class="kontak__item" href="mailto:{{ site.email }}"><span class="fitur__ikon">{{ ikon("mail") }}</span><span><strong>Email</strong>{{ site.email }}</span></a>
+      {%- endif %}
+      {%- if site.jam_operasional %}
+      <div class="kontak__item"><span class="fitur__ikon">{{ ikon("jam") }}</span><span><strong>Jam Operasional</strong>{{ site.jam_operasional }}</span></div>
+      {%- endif %}
+      {%- if site.alamat %}
+      <div class="kontak__item"><span class="fitur__ikon">{{ ikon("pin") }}</span><span><strong>Alamat</strong>{{ site.alamat }}</span></div>
+      {%- endif %}
+      <p class="muted small">{{ site.nama }} · {{ site.perusahaan }}</p>
+    </div>
+    <form class="form" name="konsultasi" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-wa-form data-wa="{{ site.whatsapp | wa }}">
+      <input type="hidden" name="form-name" value="konsultasi">
+      <p hidden><label>Jangan diisi: <input name="bot-field"></label></p>
+      <div class="form__row">
+        <label>Nama <input name="nama" required autocomplete="name"></label>
+        <label>Nomor WhatsApp <input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <label>Nama Bisnis <input name="bisnis"></label>
+      <label>Layanan yang Dibutuhkan
+        <select name="layanan">
+          {%- for p in harga.paket %}<option>{{ p.nama }}</option>{% endfor %}
+          {%- for c in harga.custom %}<option>Desain {{ c.layanan }}</option>{% endfor %}
+          <option>Lainnya</option>
+        </select>
+      </label>
+      <label>Pesan <textarea name="pesan" rows="5" placeholder="Ceritakan singkat tentang bisnis dan kebutuhan desain Anda"></textarea></label>
+      <button class="btn btn--primary btn--lg" type="submit">{{ ikon("wa", "ikon ikon--sm") }} Kirim via WhatsApp</button>
+      <p class="muted small">Dengan mengirim formulir, Anda menyetujui <a href="/privacy-policy/">Privacy Policy</a> kami.</p>
+    </form>
+  </div>
+</section>

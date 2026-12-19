@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+judul: Artikel
+seo_judul: Artikel Seputar Logo, Branding & Bisnis
+seo_deskripsi: Artikel edukasi seputar desain logo, branding, desain grafis, dan tips bisnis untuk UMKM dari LogoBisnismu.
+pagination:
+  data: collections.artikel
+  size: 9
+  alias: daftar
+permalink: "/artikel/{% if pagination.pageNumber > 0 %}halaman-{{ pagination.pageNumber + 1 }}/{% endif %}"
+eleventyExcludeFromCollections: true
+---
+{%- from "partials/ikon.njk" import ikon -%}
+{%- from "partials/seksi.njk" import pageHero -%}
+{{ pageHero("Artikel", "Wawasan Seputar Logo, Branding & Bisnis.", "Tips dan panduan praktis untuk membantu bisnis Anda tampil lebih profesional.") }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    <div class="grid grid--3">
+      {%- asyncEach a in daftar %}
+      <a class="artikel-kartu" href="{{ a.url }}">
+        {%- if a.data.gambar %}<span class="artikel-kartu__img">{% image a.data.gambar, "", "(min-width: 1024px) 33vw, 100vw" %}</span>{% endif %}
+        <time datetime="{{ a.date | isoDate }}">{{ a.date | tanggal }}</time>
+        <h2 class="h3">{{ a.data.judul }}</h2>
+        <p>{{ a.data.ringkasan }}</p>
+        <span class="link-arrow">Baca Artikel {{ ikon("arrow", "ikon ikon--sm") }}</span>
+      </a>
+      {%- endeach %}
+    </div>
+    {%- if pagination.pages.length > 1 %}
+    <nav class="paginasi" aria-label="Halaman artikel">
+      {%- if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← Sebelumnya</a>{% endif %}
+      <span>Halaman {{ pagination.pageNumber + 1 }} dari {{ pagination.pages.length }}</span>
+      {%- if pagination.href.next %}<a href="{{ pagination.href.next }}">Berikutnya →</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</section>

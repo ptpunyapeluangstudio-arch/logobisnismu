@@ -1,0 +1,335 @@
+# =========================================================
+#  Konfigurasi Dashboard Admin (Decap CMS) – LogoBisnismu
+#  Ganti "NAMA-AKUN-GITHUB/logobisnismu" dengan repository Anda.
+# =========================================================
+backend:
+  name: github
+  repo: NAMA-AKUN-GITHUB/logobisnismu
+  branch: main
+  # Login GitHub diproses oleh Netlify (OAuth). Lihat PANDUAN.md.
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: "Tambah {{collection}}: {{slug}}"
+    update: "Ubah {{collection}}: {{slug}}"
+    delete: "Hapus {{collection}}: {{slug}}"
+    uploadMedia: "Unggah gambar: {{path}}"
+    deleteMedia: "Hapus gambar: {{path}}"
+
+# Untuk mencoba dashboard di komputer sendiri (npm run cms + npm run dev)
+local_backend: true
+
+site_url: https://logobisnismu.id
+display_url: https://logobisnismu.id
+logo_url: /assets/img/logo.svg
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  # ---------------------------------------------------------
+  - name: pengaturan
+    label: "⚙️ Pengaturan & Beranda"
+    description: "Info bisnis, kontak, isi halaman beranda, harga, testimoni, dan FAQ."
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Info Bisnis & Kontak"
+        file: src/_data/site.json
+        fields:
+          - { name: nama, label: "Nama Brand", widget: string }
+          - { name: tagline, label: "Tagline (judul Google untuk Beranda)", widget: string }
+          - { name: deskripsi, label: "Deskripsi Singkat (tampil di Google & footer)", widget: text }
+          - { name: perusahaan, label: "Nama Perusahaan", widget: string }
+          - { name: logo, label: "Logo (SVG/PNG, latar transparan)", widget: image }
+          - { name: gambar_share, label: "Gambar saat link dibagikan (1200×630 px)", widget: image, required: false }
+          - { name: whatsapp, label: "Nomor WhatsApp", widget: string, hint: "Contoh: 085877116382" }
+          - { name: pesan_whatsapp, label: "Pesan Otomatis WhatsApp", widget: text }
+          - { name: instagram, label: "Username Instagram (tanpa @)", widget: string, required: false }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: alamat, label: "Alamat", widget: text, required: false }
+          - { name: jam_operasional, label: "Jam Operasional", widget: string, required: false }
+          - { name: url, label: "Alamat Website", widget: string, hint: "Tanpa garis miring di akhir, contoh: https://logobisnismu.id" }
+          - { name: google_analytics_id, label: "Google Analytics ID", widget: string, required: false, hint: "Format G-XXXXXXXXXX. Kosongkan bila belum ada." }
+          - { name: google_site_verification, label: "Kode Verifikasi Google Search Console", widget: string, required: false }
+
+      - name: beranda
+        label: "Halaman Beranda"
+        file: src/_data/beranda.json
+        fields:
+          - name: hero
+            label: "Bagian Atas (Hero)"
+            widget: object
+            fields:
+              - { name: label, label: "Label Kecil", widget: string }
+              - { name: judul, label: "Judul", widget: string, hint: "Kata yang diapit **dua bintang** akan berwarna hijau toska." }
+              - { name: deskripsi, label: "Deskripsi", widget: text }
+              - { name: tombol_utama, label: "Teks Tombol WhatsApp", widget: string }
+              - { name: tombol_kedua, label: "Teks Tombol Portofolio", widget: string }
+              - { name: gambar, label: "Gambar Hero (opsional)", widget: image, required: false }
+          - name: keunggulan_singkat
+            label: "Baris Keunggulan (di bawah hero)"
+            widget: list
+            max: 4
+            summary: "{{fields.judul}}"
+            fields: &ikonFields
+              - { name: ikon, label: "Ikon", widget: select, options: [ { label: "Pena", value: pena }, { label: "Label harga", value: tag }, { label: "Jam", value: jam }, { label: "Chat", value: chat }, { label: "Presentasi", value: presentasi }, { label: "File", value: file }, { label: "Lapisan", value: lapisan }, { label: "Palet", value: palet }, { label: "Centang", value: check } ] }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: teks, label: "Teks", widget: string }
+          - name: intro
+            label: "Perkenalan"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: teks, label: "Teks", widget: text }
+          - name: layanan
+            label: "Judul Bagian Layanan"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+          - name: portofolio
+            label: "Judul Bagian Portofolio"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: jumlah, label: "Jumlah karya yang ditampilkan", widget: number, value_type: int, min: 3, max: 16, hint: "Karya yang ditandai 'Tampilkan di Beranda' akan muncul di sini." }
+          - name: mengapa
+            label: "Mengapa LogoBisnismu"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: poin, label: "Poin Keunggulan", widget: list, summary: "{{fields.judul}}", fields: *ikonFields }
+          - name: proses
+            label: "Proses Kerja"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - name: langkah
+                label: "Langkah"
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - { name: judul, label: "Judul", widget: string }
+                  - { name: teks, label: "Teks", widget: text }
+          - name: harga
+            label: "Bagian Harga"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: teks, label: "Teks", widget: text }
+          - name: testimoni
+            label: "Judul Bagian Testimoni"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+          - name: faq
+            label: "Bagian FAQ"
+            widget: object
+            fields:
+              - { name: label, label: "Label", widget: string }
+              - { name: judul, label: "Judul", widget: string }
+              - { name: jumlah, label: "Jumlah pertanyaan di beranda", widget: number, value_type: int, min: 1, max: 10 }
+          - name: cta
+            label: "Ajakan Penutup (CTA)"
+            widget: object
+            fields:
+              - { name: judul, label: "Judul", widget: string }
+              - { name: tombol, label: "Teks Tombol", widget: string }
+
+      - name: harga
+        label: "Pricelist & Paket"
+        file: src/_data/harga.json
+        fields:
+          - name: paket
+            label: "Paket Utama"
+            widget: list
+            summary: "{{fields.nama}} – Rp{{fields.harga}}"
+            fields:
+              - { name: nama, label: "Nama Paket", widget: string }
+              - { name: harga, label: "Harga (angka saja)", widget: number, value_type: int, hint: "Contoh: 200000" }
+              - { name: awalan, label: "Awalan Harga", widget: string, required: false, hint: "Contoh: Mulai. Kosongkan bila tidak perlu." }
+              - { name: estimasi, label: "Estimasi / Keterangan", widget: string }
+              - { name: fitur, label: "Isi Paket", widget: list, field: { name: item, label: "Item", widget: string } }
+              - { name: label, label: "Label Pita", widget: string, required: false, hint: "Contoh: Paling Lengkap" }
+              - { name: unggulan, label: "Tonjolkan paket ini", widget: boolean, default: false }
+              - { name: tombol, label: "Teks Tombol", widget: string, default: "Pesan Sekarang" }
+          - name: custom
+            label: "Pricelist Desain Custom"
+            widget: list
+            summary: "{{fields.layanan}} – Rp{{fields.harga}}"
+            fields:
+              - { name: layanan, label: "Jenis Desain", widget: string }
+              - { name: harga, label: "Harga (angka saja)", widget: number, value_type: int }
+          - { name: catatan, label: "Catatan di bawah tabel", widget: text, required: false }
+
+      - name: testimoni
+        label: "Testimoni"
+        file: src/_data/testimoni.json
+        fields:
+          - { name: tampilkan, label: "Tampilkan testimoni di beranda", widget: boolean, default: true }
+          - name: daftar
+            label: "Daftar Testimoni"
+            widget: list
+            summary: "{{fields.nama}} – {{fields.bisnis}}"
+            fields:
+              - { name: nama, label: "Nama Klien", widget: string }
+              - { name: bisnis, label: "Nama Bisnis / Jabatan", widget: string, required: false }
+              - { name: layanan, label: "Layanan yang Digunakan", widget: string, required: false }
+              - { name: rating, label: "Rating (1–5)", widget: number, value_type: int, min: 1, max: 5, default: 5, required: false }
+              - { name: foto, label: "Foto (opsional)", widget: image, required: false }
+              - { name: isi, label: "Isi Testimoni", widget: text }
+
+      - name: faq
+        label: "FAQ"
+        file: src/_data/faq.json
+        fields:
+          - name: daftar
+            label: "Pertanyaan"
+            widget: list
+            summary: "{{fields.tanya}}"
+            fields:
+              - { name: tanya, label: "Pertanyaan", widget: string }
+              - { name: jawab, label: "Jawaban", widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [], modes: [rich_text] }
+
+      - name: kategori
+        label: "Kategori Portofolio"
+        file: src/_data/portofolioKategori.json
+        fields:
+          - name: daftar
+            label: "Kategori"
+            widget: list
+            summary: "{{fields.nama}}"
+            hint: "Kode harus huruf kecil tanpa spasi (pakai tanda -). Jangan ubah kode kategori yang sudah dipakai karya."
+            fields:
+              - { name: nama, label: "Nama Kategori", widget: string }
+              - { name: slug, label: "Kode", widget: string, pattern: ["^[a-z0-9-]+$", "Huruf kecil, angka, dan tanda - saja"] }
+
+  # ---------------------------------------------------------
+  - name: portofolio
+    label: "🖼️ Portofolio"
+    label_singular: "Karya"
+    description: "Tambah, ubah, atau sembunyikan karya di galeri portofolio."
+    folder: src/portofolio/karya
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{judul}} · {{kategori}}"
+    sortable_fields: [judul, urutan, tahun]
+    view_filters:
+      - { label: "Tampil di Beranda", field: unggulan, pattern: true }
+      - { label: "Disembunyikan", field: tampilkan, pattern: false }
+    editor: { preview: false }
+    fields:
+      - { name: judul, label: "Nama Proyek", widget: string }
+      - name: kategori
+        label: "Kategori"
+        widget: relation
+        collection: pengaturan
+        file: kategori
+        search_fields: ["daftar.*.nama"]
+        display_fields: ["daftar.*.nama"]
+        value_field: "daftar.*.slug"
+      - { name: gambar, label: "Gambar Karya", widget: image, hint: "JPG/PNG/WebP. Disarankan lebar minimal 1200 px. Gambar akan otomatis dikompres." }
+      - { name: tahun, label: "Tahun", widget: number, value_type: int, required: false }
+      - { name: mockup, label: "Gambar berupa mockup", widget: boolean, default: false }
+      - { name: unggulan, label: "Tampilkan di Beranda", widget: boolean, default: false }
+      - { name: tampilkan, label: "Tampilkan di website", widget: boolean, default: true }
+      - { name: urutan, label: "Urutan (angka kecil tampil lebih dulu)", widget: number, value_type: int, default: 100, required: false }
+      - { name: keterangan, label: "Catatan Internal (tidak tampil)", widget: string, required: false }
+
+  # ---------------------------------------------------------
+  - name: artikel
+    label: "📝 Artikel"
+    label_singular: "Artikel"
+    description: "Tulis artikel edukasi untuk membantu website ditemukan di Google."
+    folder: src/artikel
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{judul}} ({{date}})"
+    sortable_fields: [date, judul]
+    fields:
+      - { name: judul, label: "Judul", widget: string }
+      - { name: date, label: "Tanggal Terbit", widget: datetime, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false }
+      - { name: ringkasan, label: "Ringkasan (tampil di daftar artikel & Google)", widget: text, hint: "Idealnya 120–160 karakter." }
+      - { name: gambar, label: "Gambar Utama (opsional)", widget: image, required: false }
+      - { name: penulis, label: "Penulis", widget: string, default: "Tim LogoBisnismu" }
+      - { name: draft, label: "Simpan sebagai draft (belum tampil)", widget: boolean, default: false, required: false }
+      - { name: body, label: "Isi Artikel", widget: markdown }
+
+  # ---------------------------------------------------------
+  - name: layanan
+    label: "💼 Layanan"
+    label_singular: "Layanan"
+    description: "Halaman detail setiap layanan."
+    folder: src/layanan
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{judul}}"
+    fields:
+      - { name: judul, label: "Nama Layanan", widget: string }
+      - { name: urutan, label: "Urutan", widget: number, value_type: int, default: 10 }
+      - { name: ikon, label: "Ikon", widget: select, options: [ { label: "Pena", value: pena }, { label: "Lapisan", value: lapisan }, { label: "Palet", value: palet }, { label: "Gambar", value: kit }, { label: "Presentasi", value: presentasi }, { label: "Chat", value: chat } ] }
+      - { name: ringkasan, label: "Ringkasan", widget: text }
+      - { name: harga_mulai, label: "Harga Mulai (angka saja)", widget: number, value_type: int }
+      - { name: cakupan, label: "Cakupan Layanan", widget: list, field: { name: item, label: "Item", widget: string } }
+      - name: kategori_portofolio
+        label: "Kategori portofolio yang ditampilkan"
+        widget: relation
+        collection: pengaturan
+        file: kategori
+        search_fields: ["daftar.*.nama"]
+        display_fields: ["daftar.*.nama"]
+        value_field: "daftar.*.slug"
+        required: false
+      - { name: seo_judul, label: "Judul untuk Google", widget: string, required: false }
+      - { name: seo_deskripsi, label: "Deskripsi untuk Google", widget: text, required: false }
+      - { name: body, label: "Isi Halaman", widget: markdown }
+
+  # ---------------------------------------------------------
+  - name: halaman
+    label: "📄 Halaman"
+    description: "Tentang Kami dan halaman legal."
+    files:
+      - name: tentang
+        label: "Tentang Kami"
+        file: src/halaman/tentang-kami.md
+        fields:
+          - { name: judul, label: "Judul", widget: string }
+          - { name: permalink, widget: hidden }
+          - { name: label, label: "Label Kecil", widget: string }
+          - { name: subjudul, label: "Subjudul", widget: text }
+          - { name: seo_deskripsi, label: "Deskripsi untuk Google", widget: text, required: false }
+          - name: nilai
+            label: "Nilai Perusahaan"
+            widget: list
+            required: false
+            summary: "{{fields.judul}}"
+            fields:
+              - { name: judul, label: "Judul", widget: string }
+              - { name: teks, label: "Teks", widget: text }
+          - { name: body, label: "Isi Halaman", widget: markdown }
+      - name: privacy
+        label: "Privacy Policy"
+        file: src/halaman/privacy-policy.md
+        fields: &legal
+          - { name: judul, label: "Judul", widget: string }
+          - { name: permalink, widget: hidden }
+          - { name: label, widget: hidden }
+          - { name: subjudul, label: "Subjudul", widget: string }
+          - { name: seo_deskripsi, label: "Deskripsi untuk Google", widget: text, required: false }
+          - { name: body, label: "Isi Halaman", widget: markdown }
+      - name: terms
+        label: "Terms & Conditions"
+        file: src/halaman/terms-conditions.md
+        fields: *legal

@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+{%- from "partials/seksi.njk" import pageHero -%}
+{{ pageHero(label, judul, subjudul) }}
+<section class="seksi seksi--flush-top">
+  <div class="wrap">
+    <article class="prose prose--center">{{ content | safe }}</article>
+    {%- if nilai %}
+    <div class="grid grid--3 nilai">
+      {%- for n in nilai %}<div class="fitur"><h3>{{ n.judul }}</h3><p>{{ n.teks }}</p></div>{% endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/cta.njk" %}

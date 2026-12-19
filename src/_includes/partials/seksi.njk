@@ -1,0 +1,57 @@
+{%- from "partials/ikon.njk" import ikon -%}
+
+{%- macro judulSeksi(label, judul, link="", linkTeks="", tengah=false) -%}
+<div class="seksi__head{% if tengah %} seksi__head--tengah{% endif %}">
+  <div>
+    {%- if label %}<p class="eyebrow">{{ label }}</p>{% endif %}
+    <h2 class="h2">{{ judul }}</h2>
+  </div>
+  {%- if link %}<a class="link-arrow" href="{{ link }}">{{ linkTeks }} {{ ikon("arrow", "ikon ikon--sm") }}</a>{% endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro pageHero(label, judul, sub="") -%}
+<section class="page-hero">
+  <div class="wrap">
+    {%- if label %}<p class="eyebrow">{{ label }}</p>{% endif %}
+    <h1 class="h1">{{ judul }}</h1>
+    {%- if sub %}<p class="lead">{{ sub }}</p>{% endif %}
+  </div>
+</section>
+{%- endmacro -%}
+
+{%- macro kartuHarga(p, site) -%}
+<article class="harga-kartu{% if p.unggulan %} harga-kartu--unggulan{% endif %}">
+  {%- if p.label %}<span class="harga-kartu__badge">{{ p.label }}</span>{% endif %}
+  <h3 class="harga-kartu__nama">{{ p.nama }}</h3>
+  <p class="harga-kartu__harga">{% if p.awalan %}<span>{{ p.awalan }}</span> {% endif %}{{ p.harga | rupiah }}</p>
+  <p class="harga-kartu__estimasi">{{ p.estimasi }}</p>
+  <ul class="cek">
+    {%- for f in p.fitur %}<li>{{ ikon("check", "ikon ikon--sm") }} {{ f }}</li>{% endfor %}
+  </ul>
+  <a class="btn {{ 'btn--primary' if p.unggulan else 'btn--outline' }} btn--block" href="{{ site.whatsapp | wa('Halo LogoBisnismu, saya tertarik dengan ' + p.nama + '.') }}" target="_blank" rel="noopener">{{ p.tombol or "Pesan Sekarang" }} {{ ikon("arrow", "ikon ikon--sm") }}</a>
+</article>
+{%- endmacro -%}
+
+{%- macro daftarFaq(list) -%}
+<div class="faq">
+  {%- for f in list %}
+  <details class="faq__item">
+    <summary>{{ f.tanya }} {{ ikon("chevron", "ikon ikon--sm") }}</summary>
+    <div class="faq__isi">{{ f.jawab | md | safe }}</div>
+  </details>
+  {%- endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro kartuTestimoni(t) -%}
+<figure class="testi">
+  {{ ikon("quote", "ikon testi__quote") }}
+  {%- if t.rating %}<div class="testi__rating" aria-label="Rating {{ t.rating }} dari 5">{% for i in range(0, t.rating) %}{{ ikon("star", "ikon ikon--xs") }}{% endfor %}</div>{% endif %}
+  <blockquote>{{ t.isi }}</blockquote>
+  <figcaption>
+    {%- if t.foto %}<img src="{{ t.foto }}" alt="" width="44" height="44" loading="lazy" class="testi__foto">{% else %}<span class="testi__foto testi__foto--inisial" aria-hidden="true">{{ t.nama | first }}</span>{% endif %}
+    <span><strong>{{ t.nama }}</strong><small>{{ t.bisnis }}{% if t.layanan %} · {{ t.layanan }}{% endif %}</small></span>
+  </figcaption>
+</figure>
+{%- endmacro -%}

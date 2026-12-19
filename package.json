@@ -1,0 +1,17 @@
+{
+  "name": "logobisnismu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website statis LogoBisnismu dengan dashboard admin (Decap CMS)",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "cms": "npx decap-server"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^6.0.4"
+  },
+  "engines": { "node": ">=20" }
+}

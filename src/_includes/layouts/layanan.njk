@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+schemaTipe: layanan
+---
+{%- from "partials/ikon.njk" import ikon -%}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/layanan/">Layanan</a> / <span>{{ judul }}</span></nav>
+    <h1 class="h1">{{ judul }}</h1>
+    <p class="lead">{{ ringkasan }}</p>
+  </div>
+</section>
+<section class="seksi seksi--flush-top">
+  <div class="wrap layout-sidebar">
+    <article class="prose">{{ content | safe }}</article>
+    <aside class="sidebar-kartu">
+      <p class="muted small">Mulai dari</p>
+      <p class="harga-teks harga-teks--lg">{{ harga_mulai | rupiah }}</p>
+      {%- if cakupan %}
+      <h2 class="h4">Cakupan layanan</h2>
+      <ul class="cek">{% for c in cakupan %}<li>{{ ikon("check", "ikon ikon--sm") }} {{ c }}</li>{% endfor %}</ul>
+      {%- endif %}
+      <a class="btn btn--primary btn--block" href="{{ site.whatsapp | wa('Halo LogoBisnismu, saya ingin konsultasi layanan ' + judul + '.') }}" target="_blank" rel="noopener">Konsultasi Gratis {{ ikon("arrow", "ikon ikon--sm") }}</a>
+      <a class="btn btn--outline btn--block" href="/pricelist/">Lihat Pricelist</a>
+    </aside>
+  </div>
+</section>
+{%- set karya = (collections.portofolio | whereData("kategori", kategori_portofolio)) if kategori_portofolio else collections.portofolio -%}
+{%- set karya = karya | limit(4) -%}
+{%- set denganFilter = false -%}
+{%- if karya.length %}
+<section class="seksi seksi--alt">
+  <div class="wrap">
+    <div class="seksi__head"><div><p class="eyebrow">Portofolio</p><h2 class="h2">Contoh Hasil Karya</h2></div><a class="link-arrow" href="/portofolio/">Lihat Semua Portofolio {{ ikon("arrow", "ikon ikon--sm") }}</a></div>
+    <div class="galeri{% if not denganFilter %} galeri--grid{% endif %}" data-galeri>
+  {%- asyncEach k in karya %}
+  {%- set namaKat = k.data.kategori | namaKategori(portofolioKategori.daftar) %}
+  <figure class="galeri__item" data-kat="{{ k.data.kategori }}">
+    <a href="{% imageUrl k.data.gambar %}" class="galeri__link" data-lightbox data-caption="{{ k.data.judul }}{% if namaKat %} · {{ namaKat }}{% endif %}{% if k.data.tahun %} · {{ k.data.tahun }}{% endif %}">
+      {% image k.data.gambar, k.data.judul + (" – " + namaKat if namaKat else ""), "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" %}
+      <span class="galeri__zoom" aria-hidden="true">+</span>
+    </a>
+    <figcaption><strong>{{ k.data.judul }}</strong><span>{{ namaKat }}{% if k.data.tahun %} · {{ k.data.tahun }}{% endif %}</span></figcaption>
+  </figure>
+  {%- endeach %}
+</div>
+  </div>
+</section>
+{%- endif %}
+{% include "partials/cta.njk" %}
