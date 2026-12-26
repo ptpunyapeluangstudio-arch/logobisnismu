@@ -99,3 +99,18 @@ Contoh: `Bangun Identitas Brand yang **Profesional** dan **Berkarakter.**`
 - **Perubahan tidak muncul:** tunggu 2 menit lalu muat ulang dengan `Ctrl+Shift+R`. Cek status build di Netlify → *Deploys*.
 - **Tidak bisa login:** pastikan akun GitHub Anda sudah diundang sebagai Collaborator dan undangan sudah diterima.
 - **Salah edit:** semua perubahan tersimpan sebagai riwayat di GitHub, sehingga developer selalu bisa mengembalikan versi sebelumnya.
+
+---
+
+## Lampiran — Hosting di cPanel (AnymHost)
+
+Website bisa dikirim otomatis ke hosting cPanel melalui **GitHub Actions** (`.github/workflows/deploy-cpanel.yml`):
+
+1. Di cPanel, buat akun FTP khusus (menu **FTP Accounts**) dengan folder `public_html`.
+2. Di GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**, tambahkan:
+   `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (`./` bila akun FTP langsung ke public_html).
+3. Setiap perubahan di branch `main` (termasuk **Publish** dari dashboard) otomatis di-build dan diunggah ke cPanel.
+   Status bisa dilihat di tab **Actions** pada repository.
+4. Login dashboard tetap memakai GitHub melalui project Netlify `logobisnismu-kihj` (pengaturan OAuth),
+   jadi project Netlify tersebut **jangan dihapus**.
+5. Pengaturan server (redirect https, www, cache, halaman 404) ada di file `src/.htaccess`.

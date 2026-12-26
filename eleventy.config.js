@@ -41,6 +41,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
   eleventyConfig.addPassthroughCopy({ "src/assets/uploads": "assets/uploads" });
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy("src/.htaccess");
   eleventyConfig.ignores.add("src/admin/**");
   eleventyConfig.addWatchTarget("src/assets/");
 

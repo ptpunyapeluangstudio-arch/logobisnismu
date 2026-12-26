@@ -116,7 +116,7 @@
     }, { passive: true });
   });
 
-  // Formulir kontak: simpan ke Netlify Forms, lalu buka WhatsApp
+  // Formulir kontak: susun pesan lalu buka WhatsApp (berjalan di hosting mana pun)
   var form = document.querySelector("[data-wa-form]");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -130,11 +130,6 @@
         (data.get("pesan") ? "\n" + data.get("pesan") : "");
       var url = form.dataset.wa + "?text=" + encodeURIComponent(pesan);
       var win = window.open(url, "_blank");
-      fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString()
-      }).catch(function () {});
       if (!win) location.href = url;
       form.reset();
     });

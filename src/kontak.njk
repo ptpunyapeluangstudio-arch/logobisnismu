@@ -30,9 +30,7 @@ seo_deskripsi: Hubungi LogoBisnismu untuk konsultasi gratis desain logo dan bran
       {%- endif %}
       <p class="muted small">{{ site.nama }} · {{ site.perusahaan }}</p>
     </div>
-    <form class="form" name="konsultasi" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-wa-form data-wa="{{ site.whatsapp | wa }}">
-      <input type="hidden" name="form-name" value="konsultasi">
-      <p hidden><label>Jangan diisi: <input name="bot-field"></label></p>
+    <form class="form" name="konsultasi" data-wa-form data-wa="{{ site.whatsapp | wa }}">
       <div class="form__row">
         <label>Nama <input name="nama" required autocomplete="name"></label>
         <label>Nomor WhatsApp <input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel"></label>

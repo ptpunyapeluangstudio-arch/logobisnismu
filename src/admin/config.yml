@@ -8,6 +8,9 @@ backend:
   branch: main
   # Login GitHub diproses oleh Netlify (OAuth). Lihat PANDUAN.md.
   base_url: https://api.netlify.com
+  # Project Netlify yang menyimpan pengaturan login GitHub (OAuth).
+  # Tetap dipakai walaupun website di-hosting di tempat lain.
+  site_domain: logobisnismu-kihj.netlify.app
   commit_messages:
     create: "Tambah {{collection}}: {{slug}}"
     update: "Ubah {{collection}}: {{slug}}"
