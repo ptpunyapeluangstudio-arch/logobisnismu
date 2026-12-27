@@ -102,6 +102,27 @@
     });
   }
 
+  // Angka pencapaian: hitung naik saat terlihat
+  var angka = document.querySelectorAll("[data-count]");
+  if (angka.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, akhir = parseInt(el.getAttribute("data-count"), 10) || 0, mulai = null;
+        function langkah(t) {
+          if (!mulai) mulai = t;
+          var p = Math.min((t - mulai) / 1400, 1);
+          el.textContent = Math.round(akhir * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(langkah);
+        }
+        el.textContent = "0";
+        requestAnimationFrame(langkah);
+      });
+    }, { threshold: .4 });
+    angka.forEach(function (el) { io.observe(el); });
+  }
+
   // Slider testimoni
   document.querySelectorAll("[data-slider]").forEach(function (s) {
     var track = s.querySelector("[data-track]");

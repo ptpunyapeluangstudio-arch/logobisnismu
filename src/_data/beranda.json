@@ -3,10 +3,9 @@
     "label": "Jasa Desain Logo Profesional",
     "judul": "Bangun Identitas Brand yang **Profesional** dan **Berkarakter.**",
     "deskripsi": "Jasa desain logo custom untuk UMKM dan bisnis. Bantu bisnis Anda tampil lebih profesional, menarik, dan mudah dikenali.",
-    "tombol_utama": "Pesan Logo Sekarang",
+    "tombol_utama": "Konsultasi Gratis",
     "tombol_kedua": "Lihat Portofolio",
-    "gambar": "",
-    "tampilkan_kartu_harga": true
+    "gambar": ""
   },
   "keunggulan_singkat": [
     {
@@ -25,11 +24,31 @@
       "teks": "Proses cepat"
     },
     {
-      "ikon": "chat",
+      "ikon": "wa",
       "judul": "Konsultasi Gratis",
       "teks": "Via WhatsApp"
     }
   ],
+  "statistik": {
+    "tampilkan": true,
+    "daftar": [
+      {
+        "angka": 100,
+        "akhiran": "+",
+        "label": "Klien Terlayani"
+      },
+      {
+        "angka": 150,
+        "akhiran": "+",
+        "label": "Proyek Logo Selesai"
+      },
+      {
+        "angka": 98,
+        "akhiran": "%",
+        "label": "Klien Puas"
+      }
+    ]
+  },
   "intro": {
     "label": "Tentang LogoBisnismu",
     "judul": "Brand yang Kuat Dimulai dari Logo yang Tepat.",

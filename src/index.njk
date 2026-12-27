@@ -5,33 +5,54 @@ permalink: /
 {%- from "partials/ikon.njk" import ikon -%}
 {%- from "partials/seksi.njk" import judulSeksi, kartuHarga, daftarFaq, kartuTestimoni -%}
 {%- set b = beranda -%}
-{%- set paketUtama = (harga.paket | where("unggulan", true) | first) or (harga.paket | first) -%}
 
 <section class="hero">
   <div class="hero__deco" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="wrap hero__in{% if not b.hero.gambar and not b.hero.tampilkan_kartu_harga %} hero__in--solo{% endif %}">
+  <div class="wrap hero__in">
     <div class="hero__teks">
       <p class="pill">{{ b.hero.label }}</p>
       <h1 class="hero__judul">{{ b.hero.judul | mdInline | safe }}</h1>
       <p class="lead">{{ b.hero.deskripsi }}</p>
       <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">{{ b.hero.tombol_utama }} {{ ikon("arrow", "ikon ikon--sm") }}</a>
+        <a class="btn btn--primary btn--lg btn--wa" href="{{ site.whatsapp | wa(site.pesan_whatsapp) }}" target="_blank" rel="noopener">{{ ikon("wa", "ikon") }} {{ b.hero.tombol_utama }}</a>
         <a class="btn btn--outline btn--lg" href="/portofolio/">{{ b.hero.tombol_kedua }}</a>
       </div>
+      {%- if b.keunggulan_singkat.length %}
+      <ul class="hero__poin">
+        {%- for k in b.keunggulan_singkat %}
+        <li><span class="hero__poin-ikon">{{ ikon(k.ikon, "ikon ikon--sm") }}</span><p><strong>{{ k.judul }}</strong><span>{{ k.teks }}</span></p></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
     </div>
-    {%- if b.hero.tampilkan_kartu_harga and paketUtama and not b.hero.gambar %}
-    <div class="hero__harga">{{ kartuHarga(paketUtama, site, "harga-kartu--hero") }}</div>
-    {%- elif b.hero.gambar %}
-    <div class="hero__media">{% image b.hero.gambar, site.nama, "(min-width: 960px) 45vw, 100vw", "", false %}</div>
-    {%- endif %}
+    <div class="hero__media{% if not b.hero.gambar %} hero__media--ilus{% endif %}">
+      {%- if b.hero.gambar %}{% image b.hero.gambar, site.nama, "(min-width: 960px) 45vw, 100vw", "", false %}
+      {%- else %}{% include "partials/ilustrasi-hero.njk" %}{% endif %}
+    </div>
   </div>
 </section>
 
-<section class="trust" aria-label="Keunggulan">
-  <div class="wrap trust__in">
-    {%- for k in b.keunggulan_singkat %}
-    <div class="trust__item">{{ ikon(k.ikon, "ikon ikon--lg") }}<p><strong>{{ k.judul }}</strong><span>{{ k.teks }}</span></p></div>
+{%- if b.statistik and b.statistik.tampilkan and b.statistik.daftar.length %}
+<section class="statistik" aria-label="Pencapaian LogoBisnismu">
+  <div class="wrap statistik__in">
+    {%- for st in b.statistik.daftar %}
+    <div class="statistik__item">
+      <p class="statistik__angka"><span data-count="{{ st.angka }}">{{ st.angka }}</span><em>{{ st.akhiran }}</em></p>
+      <p class="statistik__label">{{ st.label }}</p>
+    </div>
     {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="seksi seksi--alt">
+  <div class="wrap">
+    {{ judulSeksi(b.portofolio.label, b.portofolio.judul, "/portofolio/", "Lihat Semua Portofolio") }}
+    {%- set pilihan = collections.portofolio | whereData("unggulan", true) -%}
+    {%- if not pilihan.length %}{% set pilihan = collections.portofolio %}{% endif -%}
+    {%- set karya = pilihan | limit(b.portofolio.jumlah or 8) -%}
+    {%- set denganFilter = false -%}
+    {% include "partials/galeri.njk" %}
   </div>
 </section>
 
@@ -63,17 +84,6 @@ permalink: /
       </a>
       {%- endfor %}
     </div>
-  </div>
-</section>
-
-<section class="seksi seksi--alt">
-  <div class="wrap">
-    {{ judulSeksi(b.portofolio.label, b.portofolio.judul, "/portofolio/", "Lihat Semua Portofolio") }}
-    {%- set pilihan = collections.portofolio | whereData("unggulan", true) -%}
-    {%- if not pilihan.length %}{% set pilihan = collections.portofolio %}{% endif -%}
-    {%- set karya = pilihan | limit(b.portofolio.jumlah or 8) -%}
-    {%- set denganFilter = false -%}
-    {% include "partials/galeri.njk" %}
   </div>
 </section>
 

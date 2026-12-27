@@ -68,17 +68,30 @@ collections:
               - { name: deskripsi, label: "Deskripsi", widget: text }
               - { name: tombol_utama, label: "Teks Tombol WhatsApp", widget: string }
               - { name: tombol_kedua, label: "Teks Tombol Portofolio", widget: string }
-              - { name: tampilkan_kartu_harga, label: "Tampilkan kartu harga paket unggulan di samping judul", widget: boolean, default: true }
-              - { name: gambar, label: "Gambar Hero (opsional, menggantikan kartu harga)", widget: image, required: false }
+              - { name: gambar, label: "Gambar Hero (opsional, menggantikan ilustrasi bawaan)", widget: image, required: false }
           - name: keunggulan_singkat
-            label: "Baris Keunggulan (di bawah hero)"
+            label: "Poin Keunggulan (di bawah tombol hero)"
             widget: list
             max: 4
             summary: "{{fields.judul}}"
             fields: &ikonFields
-              - { name: ikon, label: "Ikon", widget: select, options: [ { label: "Pena", value: pena }, { label: "Label harga", value: tag }, { label: "Jam", value: jam }, { label: "Chat", value: chat }, { label: "Presentasi", value: presentasi }, { label: "File", value: file }, { label: "Lapisan", value: lapisan }, { label: "Palet", value: palet }, { label: "Centang", value: check } ] }
+              - { name: ikon, label: "Ikon", widget: select, options: [ { label: "Pena", value: pena }, { label: "Label harga", value: tag }, { label: "Jam", value: jam }, { label: "Chat", value: chat }, { label: "Presentasi", value: presentasi }, { label: "File", value: file }, { label: "Lapisan", value: lapisan }, { label: "Palet", value: palet }, { label: "Centang", value: check }, { label: "WhatsApp", value: wa } ] }
               - { name: judul, label: "Judul", widget: string }
               - { name: teks, label: "Teks", widget: string }
+          - name: statistik
+            label: "Angka Pencapaian"
+            widget: object
+            fields:
+              - { name: tampilkan, label: "Tampilkan di beranda", widget: boolean, default: true }
+              - name: daftar
+                label: "Daftar Angka"
+                widget: list
+                max: 4
+                summary: "{{fields.angka}}{{fields.akhiran}} {{fields.label}}"
+                fields:
+                  - { name: angka, label: "Angka", widget: number, value_type: int, min: 0 }
+                  - { name: akhiran, label: "Akhiran (mis. + atau %)", widget: string, required: false }
+                  - { name: label, label: "Keterangan", widget: string }
           - name: intro
             label: "Perkenalan"
             widget: object
