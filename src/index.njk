@@ -20,7 +20,7 @@ permalink: /
       {%- if b.keunggulan_singkat.length %}
       <ul class="hero__poin">
         {%- for k in b.keunggulan_singkat %}
-        <li><span class="hero__poin-ikon">{{ ikon(k.ikon, "ikon ikon--sm") }}</span><p><strong>{{ k.judul }}</strong><span>{{ k.teks }}</span></p></li>
+        <li>{{ ikon(k.ikon, "ikon") }}<span>{{ k.judul }}</span></li>
         {%- endfor %}
       </ul>
       {%- endif %}

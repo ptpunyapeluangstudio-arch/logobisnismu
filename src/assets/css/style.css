@@ -413,21 +413,14 @@ a.kontak__item:hover { border-color: var(--teal); }
 .btn--wa .ikon { width: 22px; height: 22px; }
 .hero--ilus .hero__deco { display: none; }
 .hero--ilus .hero__in { grid-template-columns: 1.05fr .95fr; }
-.hero__poin { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
-.hero__poin li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 14px 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
-.hero__poin-ikon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--teal-50); color: var(--teal-600); }
-.hero__poin p { display: flex; flex-direction: column; align-items: center; line-height: 1.25; margin: 0; min-width: 0; }
-.hero__poin strong { color: var(--navy); font-size: .85rem; }
-.hero__poin span { color: var(--muted); font-size: .75rem; }
-.hero__media--ilus { justify-self: end; width: 100%; max-width: 600px; margin-right: -24px; }
+.hero__poin { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: nowrap; gap: 22px; }
+.hero__poin li { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: .85rem; font-weight: 600; color: var(--navy); white-space: nowrap; }
+.hero__poin .ikon { flex: none; width: 18px; height: 18px; color: var(--teal); }
+.hero__media--ilus { justify-self: end; width: 100%; max-width: 540px; }
 .ilus { display: block; width: 100%; height: auto; overflow: visible; }
 .ilus__float { animation: ilusFloat 6s ease-in-out infinite; }
-.ilus__float--2 { animation-delay: -1.2s; }
-.ilus__float--3 { animation-delay: -2.4s; }
-.ilus__float--4 { animation-delay: -3.6s; }
-.ilus__float--5 { animation-delay: -4.8s; }
+.ilus__float--2 { animation-delay: -3s; }
 .ilus__spark { animation: ilusKilau 3.2s ease-in-out infinite; }
-.ilus__orbit { animation: ilusPutar 60s linear infinite; transform-origin: 300px 284px; }
 .ilus__kurva { stroke-dasharray: 400; animation: ilusGambar 5s ease-in-out infinite; }
 @keyframes ilusFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes ilusKilau { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
@@ -448,11 +441,8 @@ a.kontak__item:hover { border-color: var(--teal); }
   .hero__media--ilus { justify-self: center; max-width: 480px; margin-right: 0; }
 }
 @media (max-width: 640px) {
-  .hero__poin { gap: 6px; margin-top: 24px; }
-  .hero__poin li { padding: 8px 4px; border-radius: 12px; }
-  .hero__poin-ikon { width: 28px; height: 28px; border-radius: 8px; }
-  .hero__poin strong { font-size: .68rem; }
-  .hero__poin span { font-size: .6rem; }
+  .hero__poin { gap: 6px; justify-content: space-between; margin-top: 22px; }
+  .hero__poin li { flex-direction: column; gap: 4px; flex: 1; text-align: center; white-space: normal; font-size: .68rem; line-height: 1.2; }
   .statistik__in { padding-block: 32px; gap: 8px; }
   .statistik__label { font-size: .8rem; }
 }
