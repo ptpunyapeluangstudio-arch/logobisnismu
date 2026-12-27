@@ -9,15 +9,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ fullTitle }}</title>
   <meta name="description" content="{{ desk | excerpt(170) }}">
+  <meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1' }}">
   <link rel="canonical" href="{{ kanonik }}">
   <meta property="og:type" content="{{ 'article' if schemaTipe == 'artikel' else 'website' }}">
   <meta property="og:site_name" content="{{ site.nama }}">
   <meta property="og:title" content="{{ fullTitle }}">
   <meta property="og:description" content="{{ desk | excerpt(170) }}">
   <meta property="og:url" content="{{ kanonik }}">
-  <meta property="og:image" content="{{ site.url }}{% if gambar %}{% imageUrl gambar %}{% else %}{{ site.gambar_share }}{% endif %}">
+  {%- set ogImg = site.url + (gambar or site.gambar_share) -%}
+  <meta property="og:image" content="{{ ogImg }}">
+  <meta property="og:image:alt" content="{{ judulHalaman or site.nama }}">
+  {%- if not gambar %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {%- endif %}
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ fullTitle }}">
+  <meta name="twitter:description" content="{{ desk | excerpt(170) }}">
+  <meta name="twitter:image" content="{{ ogImg }}">
+  {%- if schemaTipe == "artikel" %}
+  <meta property="article:published_time" content="{{ page.date | isoDate }}">
+  <meta property="article:modified_time" content="{{ (diperbarui or page.date) | isoDate }}">
+  <meta property="article:section" content="Desain Logo & Branding">
+  {%- endif %}
   <meta name="theme-color" content="#0F9BAA">
   {%- if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -27,15 +42,29 @@
   {%- set org = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": site.url + "/#organisasi",
     "name": site.nama,
     "url": site.url,
     "logo": site.url + site.logo,
+    "image": site.url + site.gambar_share,
+    "description": site.deskripsi,
+    "areaServed": { "@type": "Country", "name": "Indonesia" },
+    "knowsAbout": ["Desain logo", "Branding", "Brand identity", "Desain grafis"],
     "parentOrganization": { "@type": "Organization", "name": site.perusahaan },
-    "contactPoint": { "@type": "ContactPoint", "telephone": site.whatsapp, "contactType": "customer service", "availableLanguage": "Indonesian" },
+    "contactPoint": { "@type": "ContactPoint", "telephone": site.whatsapp | telIntl, "contactType": "customer service", "availableLanguage": "Indonesian" },
     "sameAs": ["https://instagram.com/" + site.instagram]
   } -%}
   {{ org | json | safe }}
   </script>
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {{ { "@context": "https://schema.org", "@type": "WebSite", "@id": site.url + "/#website", "name": site.nama, "url": site.url + "/", "inLanguage": "id-ID", "publisher": { "@id": site.url + "/#organisasi" } } | json | safe }}
+  </script>
+  {%- set pu = (harga.paket | where("unggulan", true) | first) or (harga.paket | first) -%}
+  <script type="application/ld+json">
+  {{ { "@context": "https://schema.org", "@type": "Service", "name": "Jasa Desain Logo", "serviceType": "Desain logo", "description": site.deskripsi, "provider": { "@id": site.url + "/#organisasi" }, "areaServed": { "@type": "Country", "name": "Indonesia" }, "offers": { "@type": "Offer", "name": pu.nama, "price": pu.harga, "priceCurrency": "IDR", "url": site.url + "/pricelist/", "availability": "https://schema.org/InStock" } } | json | safe }}
+  </script>
+  {%- endif %}
   {%- if page.url != "/" %}
   {%- set segs = page.url.split("/") | reject("equalto", "") -%}
   {%- set namaSeksi = { "layanan": "Layanan", "artikel": "Artikel", "portofolio": "Portofolio" } -%}
@@ -49,7 +78,7 @@
   {%- endif %}
   {%- if schemaTipe == "artikel" %}
   <script type="application/ld+json">
-  {{ { "@context": "https://schema.org", "@type": "Article", "headline": judul, "description": ringkasan, "datePublished": page.date | isoDate, "author": { "@type": "Organization", "name": penulis or site.nama }, "publisher": { "@type": "Organization", "name": site.nama, "logo": { "@type": "ImageObject", "url": site.url + site.logo } }, "mainEntityOfPage": kanonik } | json | safe }}
+  {{ { "@context": "https://schema.org", "@type": "BlogPosting", "headline": judul, "description": ringkasan, "image": ogImg, "inLanguage": "id-ID", "datePublished": page.date | isoDate, "dateModified": (diperbarui or page.date) | isoDate, "wordCount": content | wordcount, "author": { "@type": "Organization", "name": penulis or site.nama, "url": site.url }, "publisher": { "@type": "Organization", "name": site.nama, "logo": { "@type": "ImageObject", "url": site.url + site.logo } }, "mainEntityOfPage": kanonik } | json | safe }}
   </script>
   {%- elif schemaTipe == "layanan" %}
   <script type="application/ld+json">

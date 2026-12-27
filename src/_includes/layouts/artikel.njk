@@ -8,10 +8,11 @@ schemaTipe: artikel
     <div class="wrap wrap--narrow">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/artikel/">Artikel</a></nav>
       <h1 class="h1">{{ judul }}</h1>
-      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | tanggal }}</time>{% if penulis %} · {{ penulis }}{% endif %}</p>
+      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | tanggal }}</time>{% if penulis %} · {{ penulis }}{% endif %} · {{ content | menitBaca }} menit baca</p>
+      {%- if ringkasan %}<p class="lead artikel__ringkasan">{{ ringkasan }}</p>{% endif %}
     </div>
   </header>
-  {%- if gambar %}<div class="wrap wrap--narrow artikel__gambar">{% image gambar, judul, "(min-width: 800px) 760px, 100vw", "", false %}</div>{% endif %}
+  {%- if gambar %}<div class="wrap wrap--narrow artikel__gambar">{% image gambar, "Ilustrasi artikel: " + judul, "(min-width: 800px) 760px, 100vw", "", false %}</div>{% endif %}
   <div class="wrap wrap--narrow prose">{{ content | safe }}</div>
   <div class="wrap wrap--narrow">
     <aside class="artikel-cta">
@@ -27,14 +28,15 @@ schemaTipe: artikel
   <div class="wrap">
     <div class="seksi__head"><div><p class="eyebrow">Artikel</p><h2 class="h2">Baca Juga</h2></div></div>
     <div class="grid grid--3">
-      {%- for a in lain %}
+      {%- asyncEach a in lain %}
       <a class="artikel-kartu" href="{{ a.url }}">
+        {%- if a.data.gambar %}<span class="artikel-kartu__img">{% image a.data.gambar, "", "(min-width: 1024px) 33vw, 100vw" %}</span>{% endif %}
         <time datetime="{{ a.date | isoDate }}">{{ a.date | tanggal }}</time>
         <h3>{{ a.data.judul }}</h3>
         <p>{{ a.data.ringkasan }}</p>
         <span class="link-arrow">Baca {{ ikon("arrow", "ikon ikon--sm") }}</span>
       </a>
-      {%- endfor %}
+      {%- endeach %}
     </div>
   </div>
 </section>

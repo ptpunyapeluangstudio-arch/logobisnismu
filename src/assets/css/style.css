@@ -528,3 +528,13 @@ a.kontak__item:hover { border-color: var(--teal); }
   .galeri--bento .galeri__link::before { opacity: 1; }
   .layanan-kartu, .layanan-kartu--utama { padding: 24px; }
 }
+
+/* ==== Artikel ==== */
+.artikel__ringkasan { margin-top: 16px; max-width: 46rem; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }
+.prose th, .prose td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { background: var(--teal-50); color: var(--navy); font-weight: 700; }
+.prose blockquote ul { list-style: none; padding-left: 0; }
+.artikel-kartu__img img { aspect-ratio: 1200 / 630; object-fit: cover; width: 100%; transition: transform .4s; }
+.artikel-kartu:hover .artikel-kartu__img img { transform: scale(1.04); }

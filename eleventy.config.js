@@ -93,6 +93,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x[key] === val));
+  eleventyConfig.addFilter("telIntl", (n = "") => {
+    const d = String(n).replace(/\D/g, "");
+    return d.startsWith("0") ? "+62" + d.slice(1) : (d ? "+" + d : "");
+  });
+  eleventyConfig.addFilter("wordcount", (html = "") => String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length);
+  eleventyConfig.addFilter("menitBaca", (html = "") => Math.max(1, Math.round(String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)));
   eleventyConfig.addFilter("excerpt", (s, n = 160) => {
     const t = String(s || "").replace(/<[^>]+>/g, "").replace(/[#*_>\[\]()`]/g, "").replace(/\s+/g, " ").trim();
     return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t;
