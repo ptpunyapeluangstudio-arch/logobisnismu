@@ -6,7 +6,7 @@ permalink: /
 {%- from "partials/seksi.njk" import judulSeksi, kartuHarga, daftarFaq, kartuTestimoni -%}
 {%- set b = beranda -%}
 
-<section class="hero">
+<section class="hero{% if not b.hero.gambar %} hero--ilus{% endif %}">
   <div class="hero__deco" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap hero__in">
     <div class="hero__teks">
