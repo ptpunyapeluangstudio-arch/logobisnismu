@@ -446,3 +446,85 @@ a.kontak__item:hover { border-color: var(--teal); }
   .statistik__in { padding-block: 32px; gap: 8px; }
   .statistik__label { font-size: .8rem; }
 }
+
+/* ==== Layout modern ==== */
+:root { --radius: 20px; --radius-sm: 14px; --shadow: 0 1px 2px rgba(11, 28, 44, .04), 0 12px 32px rgba(11, 28, 44, .07); }
+.seksi { padding: 104px 0; }
+.seksi--flush-top { padding-top: 0; }
+.h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+.eyebrow { padding: 6px 14px; border-radius: 99px; background: var(--teal-50); font-size: .78rem; letter-spacing: .02em; margin-bottom: 16px; }
+.eyebrow::before { width: 6px; height: 6px; border-radius: 50%; }
+.seksi--dark .eyebrow { background: rgba(95, 211, 221, .12); }
+.seksi__head { margin-bottom: 44px; }
+.seksi__head .h2 { max-width: 38rem; }
+.btn { transition: transform .2s, box-shadow .2s, background .2s, color .2s; }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 155, 170, .32); }
+.btn--outline:hover { transform: translateY(-2px); }
+
+/* Portofolio bento */
+.galeri--bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 18px; }
+.galeri--bento .galeri__item { position: relative; }
+.galeri--bento .galeri__item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.galeri--bento .galeri__item:nth-child(6) { grid-column: span 2; }
+.galeri--bento .galeri__link { height: 100%; aspect-ratio: auto; border-radius: var(--radius); }
+.galeri--bento .galeri__link::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11, 28, 44, 0) 50%, rgba(11, 28, 44, .78) 100%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.galeri--bento .galeri__link:hover::before, .galeri--bento .galeri__link:focus-visible::before { opacity: 1; }
+.galeri--bento .galeri__link:hover img { transform: scale(1.06); }
+.galeri--bento figcaption { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2; padding: 0; color: #fff; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.galeri--bento figcaption span { color: rgba(255, 255, 255, .8); }
+.galeri--bento .galeri__item:hover figcaption, .galeri--bento .galeri__item:focus-within figcaption { opacity: 1; transform: none; }
+.galeri--bento .galeri__zoom { z-index: 2; top: 14px; right: 14px; bottom: auto; }
+
+/* Intro */
+.intro { align-items: center; }
+.intro__teks { font-size: 1.2rem; line-height: 1.7; padding-left: 28px; border-left: 3px solid var(--teal); }
+
+/* Layanan */
+.layanan-kartu { border-radius: 24px; padding: 32px; }
+.layanan-kartu:hover { transform: translateY(-4px); }
+.layanan-kartu--utama { border: 0; color: #c9d5de; background: radial-gradient(120% 90% at 100% 0%, rgba(42, 208, 224, .28) 0%, rgba(42, 208, 224, 0) 55%), linear-gradient(160deg, #12304a 0%, var(--navy) 70%); box-shadow: 0 24px 50px rgba(11, 28, 44, .22); }
+.layanan-kartu--utama h3 { color: #fff; }
+.layanan-kartu--utama p { color: rgba(255, 255, 255, .75); }
+.layanan-kartu--utama .cek li { color: rgba(255, 255, 255, .88); }
+.layanan-kartu--utama .cek .ikon { color: #2ad0e0; }
+.layanan-kartu--utama .layanan-kartu__ikon { background: rgba(255, 255, 255, .1); color: #2ad0e0; }
+.layanan-kartu--utama .layanan-kartu__harga { color: #2ad0e0; }
+.layanan-kartu--utama .layanan-kartu__harga small { color: rgba(255, 255, 255, .6); }
+.layanan-kartu--utama .link-arrow { color: #fff; }
+
+/* Alasan memilih */
+.fitur { border: 0; background: var(--teal-25); border-radius: 22px; padding: 28px 24px; transition: transform .25s, background .25s, box-shadow .25s; }
+.fitur:hover { transform: translateY(-4px); background: #fff; box-shadow: var(--shadow); }
+.fitur__ikon { width: 48px; height: 48px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #2ad0e0, var(--teal-600)); box-shadow: 0 8px 18px rgba(15, 155, 170, .28); }
+
+/* Proses */
+.proses { gap: 24px; }
+.proses li { border-top: 0; padding-top: 0; }
+.proses li::before { content: ""; position: absolute; top: 24px; left: 56px; right: -24px; height: 1px; background: linear-gradient(90deg, rgba(95, 211, 221, .6), rgba(95, 211, 221, .08)); }
+.proses li:last-child::before { display: none; }
+.proses__no { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; border: 1px solid rgba(95, 211, 221, .5); background: rgba(95, 211, 221, .08); color: #5fd3dd; font-size: .95rem; }
+
+/* Kartu lain */
+.harga-kartu, .testi { border-radius: 24px; }
+.faq__item { border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+.faq__item[open] { border-color: #bfe3e7; box-shadow: var(--shadow); }
+.cta { border-radius: 28px; }
+
+/* Animasi muncul */
+.js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js-reveal .reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .seksi { padding: 80px 0; }
+  .galeri--bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; gap: 12px; }
+  .proses li::before { display: none; }
+  .intro__teks { padding-left: 20px; }
+}
+@media (max-width: 640px) {
+  .seksi { padding: 64px 0; }
+  .seksi__head { margin-bottom: 28px; }
+  .galeri--bento { grid-auto-rows: 140px; }
+  .galeri--bento figcaption { opacity: 1; transform: none; left: 12px; bottom: 10px; font-size: .8rem; }
+  .galeri--bento .galeri__link::before { opacity: 1; }
+  .layanan-kartu, .layanan-kartu--utama { padding: 24px; }
+}

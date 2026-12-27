@@ -9,7 +9,7 @@
   {%- endfor %}
 </div>
 {%- endif %}
-<div class="galeri{% if not denganFilter %} galeri--grid{% endif %}" data-galeri>
+<div class="galeri{% if not denganFilter %} galeri--grid{% endif %}{% if bento %} galeri--bento{% endif %}" data-galeri>
   {%- asyncEach k in karya %}
   {%- set namaKat = k.data.kategori | namaKategori(portofolioKategori.daftar) %}
   <figure class="galeri__item" data-kat="{{ k.data.kategori }}">

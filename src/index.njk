@@ -52,6 +52,7 @@ permalink: /
     {%- if not pilihan.length %}{% set pilihan = collections.portofolio %}{% endif -%}
     {%- set karya = pilihan | limit(b.portofolio.jumlah or 8) -%}
     {%- set denganFilter = false -%}
+    {%- set bento = true -%}
     {% include "partials/galeri.njk" %}
   </div>
 </section>

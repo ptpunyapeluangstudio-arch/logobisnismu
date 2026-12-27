@@ -123,6 +123,22 @@
     angka.forEach(function (el) { io.observe(el); });
   }
 
+  // Animasi muncul saat di-scroll
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var target = document.querySelectorAll(".seksi__head, .galeri--bento .galeri__item, .layanan-kartu, .fitur, .proses li, .harga-kartu, .harga-preview__intro, .testi-slider, .faq, .intro > *, .cta");
+    document.documentElement.classList.add("js-reveal");
+    var ioR = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); ioR.unobserve(e.target); }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    target.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      ioR.observe(el);
+    });
+  }
+
   // Slider testimoni
   document.querySelectorAll("[data-slider]").forEach(function (s) {
     var track = s.querySelector("[data-track]");
