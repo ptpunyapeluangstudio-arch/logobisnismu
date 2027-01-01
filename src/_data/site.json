@@ -4,7 +4,7 @@
   "deskripsi": "Jasa desain logo profesional untuk UMKM dan bisnis, Rp200.000. 2 opsi logo, selesai 1–2 hari, gratis mockup dan filosofi logo. Konsultasi gratis via WhatsApp.",
   "url": "https://logobisnismu.id",
   "perusahaan": "PT Punya Peluang Studio",
-  "logo": "/assets/img/logo.svg",
+  "logo": "/assets/img/logo.png",
   "gambar_share": "/assets/img/og-image.png",
   "whatsapp": "085877116382",
   "pesan_whatsapp": "Halo LogoBisnismu, saya ingin konsultasi pembuatan logo untuk bisnis saya.",
@@ -13,5 +13,6 @@
   "alamat": "",
   "jam_operasional": "Senin–Sabtu, 09.00–17.00 WIB",
   "google_analytics_id": "",
-  "google_site_verification": ""
+  "google_site_verification": "",
+  "logo_putih": "/assets/img/logo-putih.png"
 }

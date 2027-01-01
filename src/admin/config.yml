@@ -23,7 +23,7 @@ local_backend: true
 
 site_url: https://logobisnismu.id
 display_url: https://logobisnismu.id
-logo_url: /assets/img/logo.svg
+logo_url: /assets/img/logo.png
 
 media_folder: src/assets/uploads
 public_folder: /assets/uploads

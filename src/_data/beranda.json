@@ -1,8 +1,8 @@
 {
   "hero": {
-    "label": "Jasa Desain Logo Profesional",
-    "judul": "Bangun Identitas Brand yang **Profesional** dan **Berkarakter.**",
-    "deskripsi": "Jasa desain logo custom untuk UMKM dan bisnis. Bantu bisnis Anda tampil lebih profesional, menarik, dan mudah dikenali.",
+    "label": "Jasa Desain Logo Profesional · Mulai Rp200.000",
+    "judul": "Logo yang Bikin Bisnismu **Dilirik,** Bukan **Dilewati.**",
+    "deskripsi": "Logo custom dibuat dari nol, selesai 1–2 hari, cukup Rp200.000. Saatnya bisnismu tampil profesional dan langsung diingat pelanggan sejak pandangan pertama.",
     "tombol_utama": "Konsultasi Gratis",
     "tombol_kedua": "Lihat Portofolio",
     "gambar": ""
@@ -55,7 +55,7 @@
   },
   "portofolio": {
     "label": "Portofolio",
-    "judul": "Ide Berbeda. Identitas yang Punya Karakter.",
+    "judul": "Bukan Template. Tiap Logo Punya Cerita.",
     "jumlah": 8
   },
   "mengapa": {
